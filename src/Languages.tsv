@@ -1,0 +1,467 @@
+远程桌面中继	遠端桌面中繼	Remote Desktop Relay
+远程桌面	遠端桌面	Remote Desktop
+通过内网中继连接目标电脑	透過內網中繼連線目標電腦	Connect through a local relay
+管理用户	管理使用者	Users
+唤醒设备	喚醒裝置	Devices
+中继账号	中繼帳號	Relay account
+Hyper-V、ESXi 及用户授权	Hyper-V、ESXi 及使用者授權	Hyper-V and ESXi access
+公网端口映射	公網連接埠轉送	Port forwarding
+VPN / 内网	VPN / 內網	VPN / LAN
+通过 VPN 或同一局域网连接已配对的中继，支持按授权唤醒。	透過 VPN 或同一區域網路連線已配對的中繼，支援按授權喚醒。	Connect to the paired relay over a VPN or LAN. Wake devices if permitted.
+局域网直连	區域網路直連	Direct LAN
+使用 Windows 远程桌面直连目标内网 IP，无需 VPN 或中继。	使用 Windows 遠端桌面直連目標內網 IP，無需 VPN 或中繼。	Connect to a local Windows PC by IP without a VPN or relay.
+修改下方 IP 可继续连接	修改下方 IP 可繼續連線	Enter another IP below to connect
+按中继授权自动唤醒	按中繼授權自動喚醒	Auto-wake if authorized
+目标电脑 IP	目標電腦 IP	Target IP
+目标 IP	目標 IP	Target IP
+目标内网 IP，例如 192.168.X.X	目標內網 IP，例如 192.168.X.X	Private IPv4 address, e.g. 192.168.X.X
+中继密码	中繼密碼	Relay password
+计算机名\用户名 或 域名\用户名	電腦名稱\使用者名稱 或 網域\使用者名稱	PC\user or domain\user
+目标 Windows 账号（可选）	目標 Windows 帳號（可選）	Windows account (optional)
+目标 Windows 账号	目標 Windows 帳號	Windows account
+从目标系统的 whoami 结果核对完整账号。此处只填账号，密码请在 Windows 窗口中输入。	從目標系統的 whoami 結果核對完整帳號。此處只填帳號，密碼請在 Windows 視窗中輸入。	Check the full account name with whoami on the remote PC. Enter the password in the Windows sign-in dialog.
+管理凭据	管理認證	Credentials
+打开 Windows 凭据管理器，按 TERMSRV/目标IP 查找已保存的远程桌面登录信息。	開啟 Windows 認證管理員，按 TERMSRV/目標IP 尋找已儲存的遠端桌面登入資訊。	Open Windows Credential Manager and look for TERMSRV/ followed by the target IP.
+保存远程桌面账号和密码	儲存遠端桌面帳號和密碼	Save Remote Desktop credentials
+启用后由 Windows 按目标 IP 保存和使用凭据。取消勾选后每次提示登录，已保存的凭据可在「管理凭据」中删除。	啟用後由 Windows 按目標 IP 儲存和使用認證。取消勾選後每次提示登入，已儲存的認證可在「管理認證」中刪除。	Windows saves credentials by IP. Clear this checkbox to prompt on each connection. To remove a saved password, open Credentials.
+网关证书	閘道憑證	Certificate
+安装或移除仅供本机 RD 网关使用的 HTTPS 证书	安裝或移除僅供本機 RD 閘道使用的 HTTPS 憑證	Install or remove the HTTPS certificate used by the local RD Gateway.
+本次使用本机 RD 网关	本次使用本機 RD 閘道	Use the local RD Gateway
+显示目标实际 IP。取消勾选可使用原来的回环端口转发。	顯示目標實際 IP。取消勾選可使用原來的回送連接埠轉發。	Display the target IP. Clear this checkbox to use loopback port forwarding.
+远程桌面显示目标 IP，网关使用 127.0.0.1	遠端桌面顯示目標 IP，閘道使用 127.0.0.1	Show target IP via gateway 127.0.0.1
+本次允许 Windows 断开后重新接入	本次允許 Windows 斷開後重新接入	Allow Windows to reconnect during this session
+启动时的网关通道切换会自动处理。此项用于之后的重新接入。若登录失败或账号锁定，请停止尝试。	啟動時的閘道通道切換會自動處理。此項用於之後的重新接入。若登入失敗或帳號鎖定，請停止嘗試。	Startup channel changes are automatic. This option allows later reconnects. Stop if sign-in fails or the account is locked.
+保存中继账号和密码	儲存中繼帳號和密碼	Save relay credentials
+验证通过后，仅为当前 Windows 用户加密保存。取消勾选可清除已保存的账号和密码。	驗證透過後，僅為當前 Windows 使用者加密儲存。取消勾選可清除已儲存的帳號和密碼。	After verification, save encrypted credentials for the current Windows user. Clear this checkbox to remove them.
+外部 TCP 端口	外部 TCP 埠	TCP port
+外部端口	外部連接埠	External port
+中继网关的公网 IPv4	中繼閘道的公網 IPv4	Gateway public IPv4 address
+网关公网 IPv4	閘道公網 IPv4	Public IPv4 address
+本机 VPN 地址	本機 VPN 地址	Local VPN address
+中继电脑	中繼電腦	Relay PC
+粘贴配对码	貼上配對碼	Paste code
+尚未配对	尚未配對	Not paired
+检测中继	檢測中繼	Test relay
+检查连接和证书，不提交账号密码或唤醒电脑。	檢查連線和憑證，不提交帳號密碼或喚醒電腦。	Check the connection and certificate without signing in or waking the PC.
+仅唤醒	僅喚醒	Wake only
+根据中继授权开机，无需打开远程桌面。ESXi 主机请选择此项。	根據中繼授權開機，無需開啟遠端桌面。ESXi 主機請選擇此項。	Wake the authorized device without starting Remote Desktop. Use this for ESXi hosts.
+连接远程桌面	連線遠端桌面	Connect
+取消配对	取消配對	Unpair
+登录时使用目标电脑的 Windows 账号。	登入時使用目標電腦的 Windows 帳號。	Sign in with the target PC's Windows account.
+中继用户管理	中繼使用者管理	Manage relay users
+中继用户	中繼使用者	Relay users
+＋  新增用户	＋  新增使用者	＋  Add user
+启用账号	啟用帳號	Enabled
+新增用户	新增使用者	New user
+保存用户	儲存使用者	Save user
+删除用户	刪除使用者	Delete
+新中继密码	新中繼密碼	New relay password
+到期时间（中继电脑本地时间）	到期時間（中繼電腦本地時間）	Expires (relay local time)
+到期时间	到期時間	Expiration
+年-月-日 时:分，留空长期有效	年-月-日 時:分，留空長期有效	YYYY-MM-DD HH:mm (blank for no expiry)
+单次时长（分钟）	單次時長（分鐘）	Session limit (min)
+单次时长	單次時長	Session limit
+0 表示不限时	0 表示不限時	0 for unlimited
+允许操作的电脑	允許操作的電腦	Allowed computers
+每行一个 IP。只写 IP 可连接在线电脑，加 MAC 可唤醒物理电脑。	每行一個 IP。只寫 IP 可連線在線電腦，加 MAC 可喚醒物理電腦。	One IP per line. Add a MAC to wake a physical PC. An IP alone allows access when online.
+授权唤醒	授權喚醒	Allow wake
+选择唤醒设备	選擇喚醒裝置	Select a wake device
+允许的电脑列表	允許的電腦列表	Allowed computers
+虚拟机或 ESXi 主机示例    192.168.X.X    设备	虛擬機器或 ESXi 主機範例    192.168.X.X    裝置	VM or ESXi host example    192.168.X.X    Device
+唤醒设备管理	喚醒裝置管理	Manage wake devices
+＋  新增设备	＋  新增裝置	＋  Add device
+新增设备	新增裝置	New device
+保存设备	儲存裝置	Save device
+删除设备	刪除裝置	Delete
+测试宿主机唤醒	測試主機喚醒	Test host wake
+仅测试已保存的物理宿主机唤醒和 TCP 135，不向虚拟机发出启动命令。	僅測試已儲存的物理主機喚醒和 TCP 135，不向虛擬機器發出啟動命令。	Test physical host wake and TCP 135 using the saved settings. No VM start command is sent.
+设备类型	裝置類型	Device type
+Hyper-V 虚拟机	Hyper-V 虛擬機器	Hyper-V VM
+ESXi 主机	ESXi 主機	ESXi host
+ESXi 虚拟机	ESXi 虛擬機器	ESXi VM
+宿主机	主機	Host
+虚拟机标识	虛擬機器標識	VM identifier
+宿主机管理账号	主機管理帳號	Host account
+管理账号	管理帳號	Management account
+宿主机密码	主機密碼	Host password
+管理密码	管理密碼	Management password
+ESXi 证书 SHA-256 指纹（留空使用系统信任）	ESXi 憑證 SHA-256 指紋（留空使用系統信任）	ESXi SHA-256 thumbprint (blank for system trust)
+证书指纹	憑證指紋	Certificate thumbprint
+物理网卡 MAC	物理網路卡 MAC	Physical NIC MAC
+取消	取消	Cancel
+正在结束…	正在結束…	Stopping…
+准备唤醒	準備喚醒	Preparing to wake
+正在验证中继	正在驗證中繼	Verifying relay
+程序无法启动。	程式無法啟動。	Unable to start the application. 
+在「Windows 凭据」中查找 TERMSRV/目标IP，可编辑或删除远程桌面账号和密码。	在「Windows 認證」中尋找 TERMSRV/目標IP，可編輯或刪除遠端桌面帳號和密碼。	In Windows Credentials, look for TERMSRV/ followed by the target IP to edit or delete the saved sign-in.
+请在控制面板中打开「凭据管理器」→「Windows 凭据」。	請在控制面板中開啟「認證管理員」→「Windows 認證」。	Open Credential Manager in Control Panel and choose Windows Credentials.
+远程桌面中继  ·  中继端 4.12	遠端桌面中繼  ·  中繼端 4.12	Remote Desktop Relay  ·  Server 4.12
+远程桌面中继  ·  控制端 4.12	遠端桌面中繼  ·  控制端 4.12	Remote Desktop Relay  ·  Client 4.12
+在目标所在的局域网内保持运行	在目標所在的區域網路內保持運行	Keep this PC on the target LAN
+允许连接的控制端 VPN 地址	允許連線的控制端 VPN 地址	Allowed client VPN address
+本机内网地址	本機內網地址	Local address
+TCP 45883   ·   关闭此窗口会断开连接。	TCP 45883   ·   關閉此視窗會斷開連線。	TCP 45883   ·   Closing ends all sessions.
+复制配对码	複製配對碼	Copy code
+启动中继	啟動中繼	Start relay
+重置配对	重設配對	Reset
+当前有 	當前有 	Active connections or wake requests: 
+ 台电脑正在连接或唤醒。确定全部断开并退出？	 台電腦正在連線或喚醒。確定全部斷開並退出？	. Disconnect all and exit?
+退出控制端	退出控制端	Exit client
+已取消保存，并清除本机保存的中继账号和密码。	已取消儲存，並清除本機儲存的中繼帳號和密碼。	Removed the saved relay account and password.
+无法清除已保存的登录信息，请检查用户目录权限。	無法清除已儲存的登入資訊，請檢查使用者目錄權限。	Cannot remove the saved login. Check your user folder permissions.
+无法读取远程桌面登录选项，本次请手动登录。	無法讀取遠端桌面登入選項，本次請手動登入。	Cannot read Remote Desktop preferences. Sign in manually this time.
+无权读取远程桌面登录选项，本次请手动登录。	無權讀取遠端桌面登入選項，本次請手動登入。	Access to Remote Desktop preferences was denied. Sign in manually this time.
+填写目标内网 IP 后可启用	填寫目標內網 IP 後可啟用	Enter a private IP to enable
+首次登录请勾选「记住我」	首次登入請勾選「記住我」	Select Remember me at first sign-in
+使用本机 RD 网关后可按目标 IP 保存	使用本機 RD 閘道後可按目標 IP 儲存	Use the local gateway to save by IP
+配对并填写目标 IP 后可启用	配對並填寫目標 IP 後可啟用	Pair and enter a target IP to enable
+Windows 可使用此 IP 已保存的账号和密码。首次登录时请在系统窗口勾选「记住我」。	Windows 可使用此 IP 已儲存的帳號和密碼。首次登入時請在系統視窗勾選「記住我」。	Windows can use saved credentials for this IP. Select Remember me at first sign-in.
+此 IP 将每次提示登录。要删除 Windows 保存的密码，请点击「管理凭据」。	此 IP 將每次提示登入。要刪除 Windows 儲存的密碼，請按一下「管理認證」。	Windows will prompt for this IP. To delete a saved password, open Credentials.
+登录选项仅在本次运行有效，请检查用户目录。	登入選項僅在本次運行有效，請檢查使用者目錄。	This preference applies until you exit. Check your user folder.
+无权保存登录选项，仅在本次运行有效。	無權儲存登入選項，僅在本次運行有效。	Permission denied. The preference applies until you exit.
+已保存的登录信息无法解密，请重新输入。	已儲存的登入資訊無法解密，請重新輸入。	Cannot decrypt the saved login. Enter it again.
+无法读取已保存的登录信息，请重新输入。	無法讀取已儲存的登入資訊，請重新輸入。	Cannot read the saved login. Enter it again.
+没有权限读取已保存的登录信息。	沒有權限讀取已儲存的登入資訊。	Permission denied when reading the saved login.
+目标电脑需已开机	目標電腦需已開機	Target must be on
+通过局域网直接连接 Windows 电脑	透過區域網路直接連線 Windows 電腦	Connect directly on the LAN
+填写目标电脑的内网 IP 即可直连。需要自动唤醒时，请选择「VPN / 内网」并使用中继。	填寫目標電腦的內網 IP 即可直連。需要自動喚醒時，請選擇「VPN / 內網」並使用中繼。	Enter a private IP to connect. For automatic wake, select VPN / LAN and use a relay.
+可留空，或填写控制端出口 IP	可留空，或填寫控制端出口 IP	Optional client public IP
+控制端内网 IP 或 VPN 地址	控制端內網 IP 或 VPN 地址	Client LAN or VPN address
+限制来源 IPv4（可选）	限制來源 IPv4（可選）	Restrict source IPv4 (optional)
+允许的控制端 IP（VPN 或局域网）	允許的控制端 IP（VPN 或區域網路）	Allowed client IP (VPN or LAN)
+网关映射到此地址	閘道映射到此地址	Forward to this address
+本机中继地址	本機中繼地址	Relay address
+通过网关公网地址连接中继	透過閘道公網地址連線中繼	Connect via a public gateway
+通过 VPN 或局域网连接中继	透過 VPN 或區域網路連線中繼	Connect via VPN or LAN
+已配对的中继电脑	已配對的中繼電腦	Paired relay
+连接时请保持本窗口开启。	連線時請保持本視窗開啟。	Keep this window open while connected.
+将网关外部 TCP 端口映射到上方地址。来源留空时，仍会校验配对和账号权限。	將閘道外部 TCP 連接埠轉送到上方地址。來源留空時，仍會校驗配對和帳號權限。	Forward the external TCP port to the address above. Leaving the source blank still requires pairing and account verification.
+填写控制端的 VPN 地址或同一局域网内的 IP，启动后复制配对码。	填寫控制端的 VPN 地址或同一區域網路內的 IP，啟動後複製配對碼。	Enter the client VPN or LAN IP. Start the relay and copy the pairing code.
+请输入中继账号和密码，粘贴中继端提供的配对码。	請輸入中繼帳號和密碼，貼上中繼端提供的配對碼。	Enter the relay credentials and paste the code from the relay.
+请填写网关公网 IPv4 与映射的外部端口。	請填寫閘道公網 IPv4 與映射的外部連接埠。	Enter the gateway public IPv4 address and forwarded port.
+已配对，点击连接后会按需唤醒目标电脑。	已配對，按一下連線後會按需喚醒目標電腦。	Paired. The relay will wake the target if needed.
+本机局域网地址	本機區域網路地址	Local LAN address
+未连接	未連線	Offline
+未找到适用的内网网卡，请在目标电脑所在局域网运行中继。	未找到適用的內網網路卡，請在目標電腦所在區域網路運行中繼。	No suitable LAN adapter. Run the relay on the target network.
+未找到可连接中继的内网或 VPN 地址。直接访问已开机电脑可选「局域网直连」。	未找到可連線中繼的內網或 VPN 地址。直接訪問已開機電腦可選「區域網路直連」。	No LAN or VPN address for this relay. Select Direct LAN to reach an online PC.
+ 位用户  ·  	 位使用者  ·  	 users  ·  
+ 台唤醒设备	 台喚醒裝置	 devices
+停止中继	停止中繼	Stop relay
+直连远程桌面	直連遠端桌面	Connect directly
+活动连接   	活動連線   	Active    
+关闭控制端会断开全部连接。	關閉控制端會斷開全部連線。	Closing the client ends all connections.
+使用目标电脑的 Windows 账号登录。	使用目標電腦的 Windows 帳號登入。	Sign in with the target Windows account.
+已达连接上限	已達連線上限	Limit reached
+无法删除原中继的登录信息。	無法刪除原中繼的登入資訊。	Cannot remove the previous relay login.
+配对信息已保存。确认公网地址和端口后即可连接。	配對資訊已儲存。確認公網地址和連接埠後即可連線。	Paired. Check the public IP and port before connecting.
+已配对，将按需唤醒目标电脑。	已配對，將按需喚醒目標電腦。	Paired. The relay will wake the target if needed.
+配对码已复制，请仅在自己的控制端粘贴。	配對碼已複製，請僅在自己的控制端貼上。	Pairing code copied. Paste it only into your own client.
+剪贴板暂不可用，请再试一次。	剪貼簿暫不可用，請再試一次。	Clipboard unavailable. Try again.
+无法保存配对码，请检查本机用户目录。	無法儲存配對碼，請檢查本機使用者目錄。	Cannot save the pairing code. Check your user folder.
+当前账户无法保护配对信息。	當前帳戶無法保護配對資訊。	This Windows account cannot protect the pairing data.
+没有权限保存配对码。	沒有權限儲存配對碼。	You do not have permission to save the pairing code.
+重置会使已有配对码失效。继续吗？	重設會使已有配對碼失效。繼續嗎？	Resetting invalidates the current pairing code. Continue?
+无法清除已保存的登录信息。	無法清除已儲存的登入資訊。	Cannot clear the saved login.
+已清除配对信息。下次启动中继时会生成新的配对码。	已清除配對資訊。下次啟動中繼時會生成新的配對碼。	Pairing cleared. A new code will be generated when the relay starts.
+已移除本机保存的配对信息。	已移除本機儲存的配對資訊。	Local pairing removed.
+无法删除配对记录。	無法刪除配對記錄。	Cannot delete the pairing record.
+没有权限删除配对记录。	沒有權限刪除配對記錄。	You do not have permission to remove the pairing record.
+请先在「管理用户」中创建中继账号并设置允许访问的 IP。	請先在「管理使用者」中建立中繼帳號並設置允許訪問的 IP。	Open Users to create a relay account and grant access to target IPs.
+请填写控制端出口 IPv4，或留空使用配对和账号验证。	請填寫控制端出口 IPv4，或留空使用配對和帳號驗證。	Enter the client's public IP or leave blank to use pairing and account checks.
+请填写控制端的 VPN 地址或同一局域网内的 IPv4 地址，不能填写中继本机。	請填寫控制端的 VPN 地址或同一區域網路內的 IPv4 地址，不能填寫中繼本機。	Enter the client's VPN or local IP. It must differ from the relay IP.
+TCP 45883   ·   活动目标 	TCP 45883   ·   活動目標 	TCP 45883   ·   Active targets: 
+正在监听 	正在監聽 	Listening on 
+。	。	. 
+需配对并验证账号。	需配對並驗證帳號。	Pairing and sign-in required.
+仅允许 	僅允許 	Only paired clients from 
+ 的配对连接。	 的配對連線。	 can connect.
+启动失败，请检查本机网卡和 TCP 45883。错误代码 	啟動失敗，請檢查本機網路卡和 TCP 45883。錯誤代碼 	Cannot start. Check the network adapter and TCP 45883. Error 
+配对码保存失败，请检查用户目录。	配對碼儲存失敗，請檢查使用者目錄。	Cannot save the code. Check your user folder.
+没有权限保存配对信息。	沒有權限儲存配對資訊。	Permission denied when saving pairing data.
+中继已停止。	中繼已停止。	Relay stopped.
+公网 TCP 	公網 TCP 	Public TCP 
+内网 → 	內網 → 	LAN → 
+连接被拒绝（10061）。请确认中继已启动，并核对 	連線被拒絕（10061）。請確認中繼已啟動，並核對 	Connection refused (10061). Start the relay and check 
+连接超时（10060）。请核对 	連線超時（10060）。請核對 	Connection timed out (10060). Check 
+，检查路由和防火墙。	，檢查路由和防火墻。	, routing and firewall settings.
+ 连接失败，错误代码 	 連線失敗，錯誤代碼 	 failed. Error 
+检测中…	檢測中…	Testing…
+正在核对中继连接和证书…	正在核對中繼連線和憑證…	Checking relay connection and certificate…
+ 已连通，配对证书匹配。可以输入中继账号和密码进行连接。	 已連通，配對憑證匹配。可以輸入中繼帳號和密碼進行連線。	 connected. The certificate matches. Enter your relay credentials to connect.
+TCP 已连通，中继证书校验未通过。请核对映射目的地、配对码和系统时间。	TCP 已連通，中繼憑證校驗未透過。請核對映射目的地、配對碼和系統時間。	TCP connected but certificate verification failed. Check forwarding, the pairing code and the system clock.
+TCP 已连通，中继握手未完成。请核对程序版本、来源限制和映射目的地。	TCP 已連通，中繼握手未完成。請核對程式版本、來源限制和映射目的地。	TCP connected but the relay handshake failed. Check versions, source restrictions and forwarding.
+连接已中断，请核对中继运行状态。	連線已中斷，請核對中繼運行狀態。	Disconnected. Check the relay.
+移除当前 Windows 用户的 RdpDesk 本机网关证书和信任记录？下次使用网关时需重新安装。	移除當前 Windows 使用者的 RdpDesk 本機閘道憑證和信任記錄？下次使用閘道時需重新安裝。	Remove the local RdpDesk gateway certificate and trust entry for this Windows user? You will need to reinstall it to use the gateway.
+移除网关证书	移除閘道憑證	Remove gateway certificate
+已移除本机网关证书及信任记录。	已移除本機閘道憑證及信任記錄。	Local gateway certificate and trust entry removed.
+Windows 需要验证本机 HTTPS 网关。是否为当前用户创建并信任一张有效期 1 年的本机服务器证书？\n\n名称为 RdpDesk Local Gateway，地址为 127.0.0.1 和 localhost。证书将加入当前用户的个人和受信任的根证书存储，适用于该用户下的程序。可在「网关证书」中移除。\n\n请核对 Windows 弹窗中的证书名称后确认。	Windows 需要驗證本機 HTTPS 閘道。是否為當前使用者建立並信任一張有效期 1 年的本機伺服器憑證？\n\n名稱為 RdpDesk Local Gateway，地址為 127.0.0.1 和 localhost。憑證將加入當前使用者的個人和受信任的根憑證存儲，適用於該使用者下的程式。可在「閘道憑證」中移除。\n\n請核對 Windows 彈窗中的憑證名稱後確認。	Windows must verify the local HTTPS gateway. Create and trust a one-year certificate for the current Windows user?\n\nRdpDesk Local Gateway covers 127.0.0.1 and localhost. It will be added to Personal and Trusted Root Certification Authorities, affecting applications under this user. You can remove it using Certificate.\n\nCheck the certificate name in the Windows dialog before confirming.
+安装本机网关证书	安裝本機閘道憑證	Install gateway certificate
+本机网关证书已启用。再次点击「网关证书」可移除。	本機閘道憑證已啟用。再次按一下「閘道憑證」可移除。	Local gateway certificate enabled. Click Certificate again to remove it.
+证书操作未完成，请检查 Windows 提示与当前用户的证书策略。	憑證操作未完成，請檢查 Windows 提示與當前使用者的憑證策略。	Certificate operation incomplete. Check the Windows prompt and certificate policy.
+没有权限更新本机网关证书。	沒有權限更新本機閘道憑證。	You do not have permission to update the gateway certificate.
+无法更新本机网关证书记录。	無法更新本機閘道憑證記錄。	Cannot update the local gateway certificate record.
+  ·  请在这个远程桌面窗口中确认断开或关闭登录对话框。	  ·  請在這個遠端桌面視窗中確認斷開或關閉登入對話框。	  ·  Confirm disconnection or close the sign-in dialog in the Remote Desktop window.
+关闭	關閉	Close
+直连窗口已打开	直連視窗已開啟	Direct window open
+请在 Windows 远程桌面窗口中查看登录状态。	請在 Windows 遠端桌面視窗中查看登入狀態。	Check sign-in status in the Windows Remote Desktop window.
+  ·  请在远程桌面窗口核对目标证书和 Windows 账号。	  ·  請在遠端桌面視窗核對目標憑證和 Windows 帳號。	  ·  Verify the target certificate and Windows account in Remote Desktop.
+  ·  Windows 登录失败或账号已锁定。请停止重试并检查已保存的凭据。	  ·  Windows 登入失敗或帳號已鎖定。請停止再試並檢查已儲存的認證。	  ·  Sign-in failed or the account is locked. Stop and check saved credentials.
+  ·  远程桌面窗口已关闭。	  ·  遠端桌面視窗已關閉。	  ·  Remote Desktop window closed.
+无法写入本次远程桌面配置，请检查用户目录。	無法寫入本次遠端桌面設定，請檢查使用者目錄。	Cannot write the RDP profile. Check your user folder.
+无权写入本次远程桌面配置，请检查用户目录。	無權寫入本次遠端桌面設定，請檢查使用者目錄。	Permission denied when writing the RDP profile. Check your user folder.
+远程桌面窗口已结束。	遠端桌面視窗已結束。	Remote Desktop window closed.
+无法启动或跟踪 Windows 远程桌面，请检查 mstsc.exe。	無法啟動或跟蹤 Windows 遠端桌面，請檢查 mstsc.exe。	Cannot start or track Remote Desktop. Check mstsc.exe.
+该 IP 已在活动连接列表中，请在对应行查看状态或断开。	該 IP 已在活動連線列表中，請在對應行查看狀態或斷開。	This IP is already active. Check its status or disconnect it in the list.
+已达并发上限，请先结束一条连接。	已達並發上限，請先結束一條連線。	Connection limit reached. End one connection first.
+目标电脑不能是中继电脑本身。	目標電腦不能是中繼電腦本身。	The target cannot be the relay PC.
+无法保存地址，请检查用户目录。	無法儲存地址，請檢查使用者目錄。	Cannot save the address. Check your user folder.
+无权保存地址。	無權儲存地址。	Permission denied when saving the address.
+请在所有连接结束后配置本机网关证书。	請在所有連線結束後設定本機閘道憑證。	Configure the local gateway certificate after ending all connections.
+无法使用网关证书，请核对 Windows 用户和证书。	無法使用閘道憑證，請核對 Windows 使用者和憑證。	Cannot use the gateway certificate. Check the Windows account and certificate.
+无法读取本机网关证书记录。	無法讀取本機閘道憑證記錄。	Cannot read the local gateway certificate record.
+没有权限读取网关证书。	沒有權限讀取閘道憑證。	Permission denied when reading the gateway certificate.
+  ·  正在验证中继。可在上方输入其他 IP 继续连接。	  ·  正在驗證中繼。可在上方輸入其他 IP 繼續連線。	  ·  Verifying relay. You can enter another IP above.
+等待宿主机  	等待主機  	Waiting for host   
+ / 300 秒	 / 300 秒	 / 300 s
+等待远程桌面  	等待遠端桌面  	Waiting for RDP   
+ / 120 秒	 / 120 秒	 / 120 s
+无法创建本次远程桌面配置。	無法建立本次遠端桌面設定。	Cannot create the RDP profile.
+无权写入本次远程桌面配置。	無權寫入本次遠端桌面設定。	Permission denied when writing the RDP profile.
+等待 Windows 登录	等待 Windows 登入	Waiting for Windows sign-in
+本次 RD 网关 127.0.0.1:	本次 RD 閘道 127.0.0.1:	RD Gateway 127.0.0.1:
+。请核对目标证书。	。請核對目標憑證。	. Verify the target certificate.
+兼容模式使用本地端口。请核对目标证书。	兼容模式使用本地連接埠。請核對目標憑證。	Compatibility mode uses a local port. Verify the target certificate.
+断开	斷開	Disconnect
+正在转发远程桌面	正在轉發遠端桌面	Forwarding RDP
+第 	第 	Channel 
+ 条通道。登录结果请查看 Windows 窗口。若提示锁定，请停止登录。	 條通道。登入結果請查看 Windows 視窗。若提示鎖定，請停止登入。	. Check the Windows sign-in result. Stop if the account is locked.
+等待 Windows 重新连接。若提示锁定，请取消等待。	等待 Windows 重新連線。若提示鎖定，請取消等待。	Waiting for Windows to reconnect. Cancel if the account is locked.
+等待重新接入（120 秒）	等待重新接入（120 秒）	Reconnecting (120 s)
+请保持原窗口打开。	請保持原視窗開啟。	Keep the original window open.
+切换远程桌面通道…	切換遠端桌面通道…	Switching RDP channels…
+Windows 提示账号锁定（3335）。已停止接入，请核对目标账号状态。	Windows 提示帳號鎖定（3335）。已停止接入，請核對目標帳號狀態。	Windows account locked (3335). Reconnection stopped. Check the account status.
+Windows 登录失败（2055）。请核对账号所属计算机或域，并在「管理凭据」中检查旧密码。	Windows 登入失敗（2055）。請核對帳號所屬電腦或域，並在「管理認證」中檢查舊密碼。	Sign-in failed (2055). Verify the computer or domain and check for old passwords in Credentials.
+没有收到 Windows 的第二条网关连接。请核对远程桌面窗口提示。	沒有收到 Windows 的第二條閘道連線。請核對遠端桌面視窗提示。	Windows did not open a second gateway connection. Check the Remote Desktop message.
+本次连接已关闭。请核对 Windows 提示。若提示账号锁定，请停止尝试。	本次連線已關閉。請核對 Windows 提示。若提示帳號鎖定，請停止嘗試。	Connection closed. Check the Windows message. Stop if the account is locked.
+等待 Windows 重新连接已超时，请关闭原远程桌面窗口后再次连接。	等待 Windows 重新連線已超時，請關閉原遠端桌面視窗後再次連線。	Reconnect timed out. Close the previous Remote Desktop window and try again.
+Windows 多次断开连接，请核对虚拟机登录账号、证书和系统事件后重新连接。	Windows 多次斷開連線，請核對虛擬機器登入帳號、憑證和系統事件後重新連線。	Windows disconnected repeatedly. Check the VM account, certificate and system events.
+远程桌面已结束。	遠端桌面已結束。	Remote Desktop session ended.
+中继证书验证失败。请核对网关地址、系统时间和新版配对码。	中繼憑證驗證失敗。請核對閘道地址、系統時間和新版配對碼。	Relay certificate verification failed. Check the gateway address, clock and pairing code.
+账号验证失败，且无法删除已保存的登录信息。	帳號驗證失敗，且無法刪除已儲存的登入資訊。	Sign-in failed and the saved login could not be removed.
+RD 网关或中继已断开。请核对证书及 Windows 远程桌面提示。	RD 閘道或中繼已斷開。請核對憑證及 Windows 遠端桌面提示。	RD Gateway or relay disconnected. Check the certificate and the Remote Desktop message.
+中继已断开，请核对允许来源与配对码。	中繼已斷開，請核對允許來源與配對碼。	Relay disconnected. Check the allowed source and pairing code.
+连接中断，请检查中继状态、端口映射和配对。	連線中斷，請檢查中繼狀態、連接埠轉送和配對。	Connection lost. Check relay status, port forwarding and pairing.
+中继连接已关闭。	中繼連線已關閉。	Relay connection closed.
+无法打开 Windows 远程桌面，请检查 mstsc.exe。	無法開啟 Windows 遠端桌面，請檢查 mstsc.exe。	Cannot open Remote Desktop. Check mstsc.exe.
+已取消等待 Windows 重新连接。	已取消等待 Windows 重新連線。	Cancelled the wait for Windows to reconnect.
+已断开远程桌面连接。	已斷開遠端桌面連線。	Remote Desktop disconnected.
+已取消等待。已提交的开机操作仍可能完成。	已取消等待。已提交的開機操作仍可能完成。	Wait cancelled. A pending start request might still complete.
+中继登录信息未能保存，请检查当前用户的目录权限。	中繼登入資訊未能儲存，請檢查當前使用者的目錄權限。	Cannot save the relay login. Check your user folder permissions.
+请先在「唤醒设备」登记虚拟机或主机	請先在「喚醒裝置」登記虛擬機器或主機	Register a VM or host in Devices first
+已添加 	已添加 	Added 
+，点击「保存用户」后生效。	，按一下「儲存使用者」後生效。	. Click Save user to apply.
+编辑用户	編輯使用者	Edit user
+中继密码（至少 10 个字符）	中繼密碼（至少 10 個字符）	Password (10+ chars)
+新密码（留空保留原密码）	新密碼（留空保留原密碼）	New password (optional)
+创建后，将账号和密码交给对应的使用者。	建立後，將帳號和密碼交給對應的使用者。	Share the new account and password with the intended user.
+保存修改会断开此用户的当前连接，其他账号不受影响。	儲存修改會斷開此使用者的當前連線，其他帳號不受影響。	Saving disconnects this user. Other accounts stay connected.
+ 是 Hyper-V 虚拟机，当前为普通电脑 MAC 规则。请选中该设备并点击「授权唤醒」，仅连接在线虚拟机可删去 MAC。	 是 Hyper-V 虛擬機器，當前為普通電腦 MAC 規則。請選中該裝置並按一下「授權喚醒」，僅連線在線虛擬機器可刪去 MAC。	 is a Hyper-V VM with a physical PC rule. Select it and click Allow wake, or remove the MAC for online access only.
+到期格式示例  2027-12-31 18:00	到期格式範例  2027-12-31 18:00	Use an expiry date like 2027-12-31 18:00.
+请用整数填写单次时长。	請用整數填寫單次時長。	Enter a whole number of minutes.
+请先在「唤醒设备」中登记 	請先在「喚醒裝置」中登記 	In Devices, register 
+，或删除对应设备授权。	，或刪除對應裝置授權。	 or remove its wake permission.
+正在保存…	正在儲存…	Saving…
+已保存 	已儲存 	Saved 
+ 的权限。	 的權限。	 permissions.
+无法保存用户，请检查目录权限和磁盘空间。	無法儲存使用者，請檢查目錄權限和磁盤空間。	Cannot save the user. Check folder permissions and disk space.
+当前 Windows 用户无法写入账号文件。	當前 Windows 使用者無法寫入帳號檔案。	This Windows user cannot write the account file.
+无法保存受保护的用户信息。	無法儲存受保護的使用者資訊。	Cannot save protected user data.
+删除 	刪除 	Delete 
+ 并断开该用户的连接？	 並斷開該使用者的連線？	 and disconnect this user?
+删除中继用户	刪除中繼使用者	Delete relay user
+已删除该用户。	已刪除該使用者。	User deleted.
+未能保存删除操作。	未能儲存刪除操作。	Cannot save the deletion.
+当前 Windows 用户无权更新账号文件。	當前 Windows 使用者無權更新帳號檔案。	This Windows user cannot update the account file.
+请先保存 Hyper-V 设备，再测试宿主机。	請先儲存 Hyper-V 裝置，再測試主機。	Save the Hyper-V device before testing its host.
+未找到适用的内网网卡，请检查中继连接。	未找到適用的內網網路卡，請檢查中繼連線。	No suitable LAN adapter. Check the relay network.
+宿主机地址或 MAC 已更改，请先保存设备。	主機地址或 MAC 已更改，請先儲存裝置。	Host or MAC changed. Save this device first.
+取消测试	取消測試	Cancel test
+已向 	已向 	Wake packet sent to 
+ 发送唤醒包，正在等待 	 發送喚醒包，正在等待 	. Waiting for 
+ 的 TCP 135 响应。最长 5 分钟。	 的 TCP 135 回應。最長 5 分鐘。	 on TCP 135 for up to 5 minutes.
+正在检查宿主机 	正在檢查主機 	Checking host 
+ 的 TCP 135…	 的 TCP 135…	 on TCP 135…
+已取消测试。已发送的唤醒包仍可能使宿主机开机。	已取消測試。已發送的喚醒包仍可能使主機開機。	Test cancelled. A wake packet already sent may still start the host.
+ 已在发送唤醒包后响应 TCP 135。	 已在發送喚醒包後回應 TCP 135。	 responded on TCP 135 after the wake packet. 
+ 的 TCP 135 已响应，本次没有发送唤醒包。	 的 TCP 135 已回應，本次沒有發送喚醒包。	 responded on TCP 135. No wake packet was sent. 
+测试未调用虚拟机开机命令。	測試未調用虛擬機器開機命令。	The test did not start a VM.
+检查网络连接失败，请确认中继网卡仍在线。	檢查網路連線失敗，請確認中繼網路卡仍在線。	Network check failed. Check the relay adapter.
+虚拟机 IP（控制端填写）	虛擬機器 IP（控制端填寫）	VM IP for the client
+ESXi 管理 IP（控制端填写）	ESXi 管理 IP（控制端填寫）	ESXi management IP for the client
+Hyper-V 宿主机 IP 或名称（本机留空）	Hyper-V 主機 IP 或名稱（本機留空）	Hyper-V host IP or name (blank for local)
+ESXi 宿主机 IP 或名称	ESXi 主機 IP 或名稱	ESXi host IP or name
+虚拟机 ID（Get-VM 的 VMId）	虛擬機器 ID（Get-VM 的 VMId）	VM ID (VMId from Get-VM)
+虚拟机 BIOS UUID（config.uuid）	虛擬機器 BIOS UUID（config.uuid）	VM BIOS UUID (config.uuid)
+要在关机后唤醒宿主机，请把中继放在同一局域网的另一台常开电脑上。填写宿主机 IP 和物理网卡 MAC，保存后可单独测试唤醒。	要在關機後喚醒主機，請把中繼放在同一區域網路的另一台常開電腦上。填寫主機 IP 和物理網路卡 MAC，儲存後可單獨測試喚醒。	To wake a powered-off host, run the relay on another always-on PC on its LAN. Enter the host IP and physical NIC MAC, save and test.
+通过 ESXi 的 HTTPS 接口按 BIOS UUID 查找虚拟机。账号需有查看与开机权限。自签名证书请填写已核实的指纹。	透過 ESXi 的 HTTPS 接口按 BIOS UUID 尋找虛擬機器。帳號需有查看與開機權限。自簽名憑證請填寫已核實的指紋。	The ESXi HTTPS API finds the VM by BIOS UUID. Grant view and power-on permissions. For a self-signed certificate, enter its verified thumbprint.
+请在 ESXi 物理主机的固件和有线网卡中启用网络唤醒。控制端选择「仅唤醒」，中继将等待管理端口 443 响应。	請在 ESXi 物理主機的韌體和有線網路卡中啟用網路喚醒。控制端選擇「僅喚醒」，中繼將等待管理連接埠 443 回應。	Enable Wake-on-LAN in the ESXi host firmware and wired NIC. Select Wake only on the client. The relay waits for port 443.
+宿主机物理网卡 MAC（关机唤醒必填）	主機物理網路卡 MAC（關機喚醒必填）	Physical host MAC (required for wake)
+宿主机物理网卡 MAC（可选）	主機物理網路卡 MAC（可選）	Physical host MAC (optional)
+ESXi 主机物理网卡 MAC	ESXi 主機物理網路卡 MAC	ESXi physical NIC MAC
+只填接入该局域网的物理有线网卡 MAC。留空时仅支持已开机的宿主机。	只填接入該區域網路的物理有線網路卡 MAC。留空時僅支援已開機的主機。	Use the wired NIC on this LAN. Without a MAC, the host must already be on.
+填写后可先唤醒物理宿主机，宿主机地址须为同网段 IP。请勿填写虚拟网卡 MAC。	填寫後可先喚醒物理主機，主機地址須為同網段 IP。請勿填寫虛擬網路卡 MAC。	To wake the host, use an IP on this subnet and a physical NIC MAC.
+中继与物理网卡应位于同一广播域。格式为 XX-XX-XX-XX-XX-XX。	中繼與物理網路卡應位於同一廣播域。格式為 XX-XX-XX-XX-XX-XX。	Use the relay's broadcast domain. Format XX-XX-XX-XX-XX-XX.
+编辑设备	編輯裝置	Edit device
+密码（留空保留原密码）	密碼（留空保留原密碼）	Password (blank to keep)
+保存后，在「管理用户」中选择设备并授权。	儲存後，在「管理使用者」中選擇裝置並授權。	After saving, select this device in Users and grant access.
+修改会影响已授权用户并断开此设备的连接。更换宿主机或账号时请重新输入密码。	修改會影響已授權使用者並斷開此裝置的連線。更換主機或帳號時請重新輸入密碼。	Saving disconnects this device. Re-enter the password if you change the host or account.
+当前未设置物理网卡 MAC。宿主机关机后无法唤醒。	當前未設置物理網路卡 MAC。主機關機後無法喚醒。	No physical MAC set. The relay cannot wake a powered-off host.
+此虚拟机尚未授权。请在「管理用户」选择设备，点击「授权唤醒」并保存用户。	此虛擬機器尚未授權。請在「管理使用者」選擇裝置，按一下「授權喚醒」並儲存使用者。	This VM has no wake permission. In Users, select it, click Allow wake and save the user.
+请先在「管理用户」中移除此 IP 的设备授权，再删除设备。	請先在「管理使用者」中移除此 IP 的裝置授權，再刪除裝置。	Remove wake permissions for this IP in Users before deleting it.
+ 的唤醒配置？	 的喚醒設定？	 wake settings?
+目标不能是中继电脑本身。	目標不能是中繼電腦本身。	The relay PC cannot be a target.
+该 IP 已获设备授权。请先移除相关用户的设备授权，再变更设备标识或主机。	該 IP 已獲裝置授權。請先移除相關使用者的裝置授權，再變更裝置標識或主機。	Remove the wake permissions for this IP before changing device ID, MAC or host.
+已保存。此配置只能管理已开机的宿主机。要从关机状态唤醒，请设置宿主机 IP 与物理网卡 MAC。	已儲存。此設定只能管理已開機的主機。要從關機狀態喚醒，請設置主機 IP 與物理網路卡 MAC。	Saved. Only a running host can be managed. To wake it, enter the host IP and physical NIC MAC.
+已删除设备。	已刪除裝置。	Device deleted.
+。请在「管理用户」中选择设备，点击「授权唤醒」并保存用户。	。請在「管理使用者」中選擇裝置，按一下「授權喚醒」並儲存使用者。	. In Users, select the device, click Allow wake and save the user.
+Windows 无法加密设备信息。	Windows 無法加密裝置資訊。	Windows cannot encrypt device information.
+无法写入设备配置，请检查磁盘和目录权限。	無法寫入裝置設定，請檢查磁盤和目錄權限。	Cannot write device settings. Check disk space and folder permissions.
+当前 Windows 账号无权保存设备。	當前 Windows 帳號無權儲存裝置。	This Windows user cannot save devices.
+Windows 账号不能包含换行或控制字符。	Windows 帳號不能包含換行或控制字符。	The Windows account cannot contain line breaks or control characters.
+请检查目标 Windows 账号格式。	請檢查目標 Windows 帳號格式。	Check the Windows account format.
+请填写目标计算机名\用户名、域名\用户名或用户@域名。也可留空，在 Windows 窗口选择账号。	請填寫目標電腦名\使用者名稱、網域名稱\使用者名稱或使用者@網域名稱。也可留空，在 Windows 視窗選擇帳號。	Use PC\user, domain\user or user@domain. Leave blank to choose an account in Windows.
+网关配置和本次目标不一致。	閘道設定和本次目標不一致。	Gateway settings do not match the target.
+请填写目标电脑的内网 IPv4 地址，例如 192.168.X.X、10.X.X.X 或 172.16 至 172.31 网段的地址。	請填寫目標電腦的內網 IPv4 地址，例如 192.168.X.X、10.X.X.X 或 172.16 至 172.31 網段的地址。	Enter a private IPv4 address in 192.168.X.X, 10.X.X.X or the 172.16–172.31 range.
+本机连接端口无效。	本機連線連接埠無效。	Invalid local port.
+请填写网关的 IPv4 地址，端口请单独填写。	請填寫閘道的 IPv4 地址，連接埠請單獨填寫。	Enter the gateway IPv4 address and port separately.
+外部端口必须是 1 到 65535 之间的整数。	外部連接埠必須是 1 到 65535 之間的整數。	Enter a port number from 1 to 65535.
+配对信息无效。	配對資訊無效。	Invalid pairing information.
+请从新版远程桌面中继端复制完整配对码。	請從新版遠端桌面中繼端複製完整配對碼。	Copy the entire code from the updated relay.
+连接已断开，请检查配对和中继状态。	連線已斷開，請檢查配對和中繼狀態。	Disconnected. Check pairing and relay status.
+中继缺少本机证书，请重置配对。	中繼缺少本機憑證，請重設配對。	Missing relay certificate. Reset pairing.
+网关授权目标不一致。	閘道授權目標不一致。	The gateway target does not match the authorization.
+等待 Windows 远程桌面超时，请重新连接。	等待 Windows 遠端桌面超時，請重新連線。	Timed out waiting for Remote Desktop. Reconnect.
+远程桌面连接已结束。	遠端桌面連線已結束。	Remote Desktop connection ended.
+ 发送唤醒包，等待 	 發送喚醒包，等待 	. Waiting for 
+ 的 TCP 135 响应。	 的 TCP 135 回應。	 on TCP 135.
+正在通过 WMI 查询 Hyper-V 并按需启动虚拟机。	正在透過 WMI 查詢 Hyper-V 並按需啟動虛擬機器。	Checking Hyper-V over WMI and starting the VM if needed.
+控制端已断开。	控制端已斷開。	Client disconnected.
+目标电脑拒绝远程桌面安全协商。	目標電腦拒絕遠端桌面安全協商。	The target rejected RDP security negotiation.
+  ·  正在转发远程桌面，登录结果请查看 Windows 窗口。	  ·  正在轉發遠端桌面，登入結果請查看 Windows 視窗。	  ·  Forwarding RDP. Check sign-in in Remote Desktop.
+远程桌面安全协商未完成。	遠端桌面安全協商未完成。	RDP security negotiation did not finish.
+连接中断，请检查网络和目标电脑的远程桌面服务。	連線中斷，請檢查網路和目標電腦的遠端桌面服務。	Connection lost. Check the network and Remote Desktop service.
+远程桌面连接已断开。	遠端桌面連線已斷開。	Remote Desktop disconnected.
+账号权限或时限发生变化，已断开连接。	帳號權限或時限發生變化，已斷開連線。	Permissions or time limit changed. Disconnected.
+唤醒包未完整发送。	喚醒包未完整發送。	The wake packet was only partially sent.
+中继未配置宿主机物理 MAC，无法唤醒已关机的主机。请在「唤醒设备」填写宿主机 IP 和有线网卡 MAC。若已开机，请检查 WMI。	中繼未設定主機物理 MAC，無法喚醒已關機的主機。請在「喚醒裝置」填寫主機 IP 和有線網路卡 MAC。若已開機，請檢查 WMI。	Missing physical MAC. In Devices, enter the host IP and wired NIC MAC. If the host is on, check WMI.
+已发唤醒包，5 分钟内宿主机 TCP 135 仍未响应。若未开机，核对物理网卡 MAC 和关机唤醒设置。已开机请检查 RPC 防火墙。	已發喚醒包，5 分鐘內主機 TCP 135 仍未回應。若未開機，核對物理網路卡 MAC 和關機喚醒設置。已開機請檢查 RPC 防火墻。	No response on TCP 135 after 5 minutes. Check the physical MAC and wake settings. If the host is on, check the RPC firewall.
+无法访问 Hyper-V 管理服务。请检查宿主机的 VMMS 服务、WMI 权限和动态 RPC 防火墙规则。	無法訪問 Hyper-V 管理服務。請檢查主機的 VMMS 服務、WMI 權限和動態 RPC 防火墻規則。	Cannot reach Hyper-V. Check VMMS, WMI permissions and dynamic RPC firewall rules.
+此 IP 已登记为 Hyper-V 虚拟机。请在「管理用户」选择该设备并点击「授权唤醒」，保存用户。	此 IP 已登記為 Hyper-V 虛擬機器。請在「管理使用者」選擇該裝置並按一下「授權喚醒」，儲存使用者。	This IP is a Hyper-V VM. Select it in Users, click Allow wake and save the user.
+宿主机关机时，本机中继也会停止。请在同一局域网的另一台常开 Windows 电脑运行中继。	主機關機時，本機中繼也會停止。請在同一區域網路的另一台常開 Windows 電腦運行中繼。	A local relay stops when its host powers off. Run it on a separate always-on PC on the same LAN.
+中继已验证账号，正在准备目标设备…	中繼已驗證帳號，正在準備目標裝置…	Account verified. Preparing the device…
+仅唤醒需要 4.0 版中继，请先升级中继端。	僅喚醒需要 4.0 版中繼，請先升級中繼端。	Wake only requires relay 4.0 or later. Update the relay.
+正在检查物理主机的管理端口…	正在檢查物理主機的管理連接埠…	Checking the host management port…
+已向物理主机发送唤醒包，正在等待管理端口响应，最长 5 分钟。	已向物理主機發送喚醒包，正在等待管理連接埠回應，最長 5 分鐘。	Wake packet sent. Waiting up to 5 minutes for the management port.
+主机管理端口未响应。请检查物理网卡、固件唤醒设置和管理服务。	主機管理連接埠未回應。請檢查物理網路卡、韌體喚醒設置和管理服務。	No response from the host. Check the physical NIC, firmware wake settings and management service.
+ESXi 主机的 HTTPS 管理端口已响应。	ESXi 主機的 HTTPS 管理連接埠已回應。	ESXi management port responded over HTTPS.
+ESXi 主机仅支持唤醒。请点击「仅唤醒」，或填写 Windows 虚拟机的 IP。	ESXi 主機僅支援喚醒。請按一下「僅喚醒」，或填寫 Windows 虛擬機器的 IP。	ESXi hosts support Wake only. For Remote Desktop, enter a Windows VM IP.
+宿主机已确认虚拟机正在运行。	主機已確認虛擬機器正在運行。	The host confirmed the VM is running.
+已发送物理电脑唤醒包，未验证开机状态。	已發送物理電腦喚醒包，未驗證開機狀態。	Wake packet sent. Power state has not been verified.
+宿主机拒绝访问，请核对管理账号、密码和虚拟机启动权限。	主機拒絕訪問，請核對管理帳號、密碼和虛擬機器啟動權限。	Host access denied. Check the account, password and VM start permissions.
+ESXi 的 TLS 验证失败。请核对证书、主机名和 SHA-256 指纹。	ESXi 的 TLS 驗證失敗。請核對憑證、主機名稱和 SHA-256 指紋。	ESXi TLS verification failed. Check the certificate, host name and SHA-256 thumbprint.
+无法访问虚拟化管理服务。请核对宿主机地址、Hyper-V WMI 或 ESXi API 及许可。	無法訪問虛擬化管理服務。請核對主機地址、Hyper-V WMI 或 ESXi API 及許可。	Cannot reach the management service. Check the host, Hyper-V WMI or ESXi API and licensing.
+未能确认虚拟机启动。请在宿主机上查看电源状态、任务记录和可用资源。	未能確認虛擬機器啟動。請在主機上查看電源狀態、任務記錄和可用資源。	VM start unconfirmed. Check power state, tasks and available host resources.
+无法唯一定位虚拟机，请检查宿主机、虚拟机 ID 和查看权限。	無法唯一定位虛擬機器，請檢查主機、虛擬機器 ID 和查看權限。	Could not identify a unique VM. Check the host, VM ID and view permissions.
+未找到当前 IP 的唤醒设备，请在中继端登记。	未找到當前 IP 的喚醒裝置，請在中繼端登記。	No wake device for this IP. Register it on the relay.
+该账号没有此设备的唤醒权限，请联系中继管理员。	該帳號沒有此裝置的喚醒權限，請聯絡中繼系統管理員。	This account cannot wake this device. Contact the relay administrator.
+正在查询虚拟机电源状态并按需启动，最长 2 分钟。	正在查詢虛擬機器電源狀態並按需啟動，最長 2 分鐘。	Checking VM power and starting if needed. Allow up to 2 minutes.
+虚拟机已运行，正在等待 Windows 远程桌面就绪，最长 120 秒。	虛擬機器已運行，正在等待 Windows 遠端桌面就緒，最長 120 秒。	VM running. Waiting up to 120 seconds for Remote Desktop.
+虚拟机已运行，但远程桌面没有响应。请核对虚拟机 IP 和 TCP 3389。	虛擬機器已運行，但遠端桌面沒有回應。請核對虛擬機器 IP 和 TCP 3389。	VM running but RDP did not respond. Check the VM IP and TCP 3389.
+中继账号或密码无效，或用户已停用。	中繼帳號或密碼無效，或使用者已停用。	Incorrect relay account or password, or the account is disabled.
+中继账号已到期或权限已更改。	中繼帳號已到期或權限已更改。	Relay account expired or permissions changed.
+此账号未获准连接该 IP。	此帳號未獲準連線該 IP。	This account cannot connect to that IP.
+目标未响应。该账号尚未登记此电脑的唤醒地址，请联系中继管理员。	目標未回應。該帳號尚未登記此電腦的喚醒地址，請聯絡中繼系統管理員。	Target offline. No wake address is registered for this account. Contact the relay administrator.
+尝试次数过多，请一分钟后再试。	嘗試次數過多，請一分鐘後再試。	Too many attempts. Wait a minute and try again.
+正在检查目标电脑的远程桌面服务…	正在檢查目標電腦的遠端桌面服務…	Checking Remote Desktop…
+已按普通电脑规则发送唤醒包，等待远程桌面就绪，最长 120 秒。	已按普通電腦規則發送喚醒包，等待遠端桌面就緒，最長 120 秒。	Physical wake packet sent. Waiting up to 120 seconds for RDP.
+已发送唤醒包，远程桌面就绪后会自动连接。	已發送喚醒包，遠端桌面就緒後會自動連線。	Wake packet sent. The client will connect when RDP is ready.
+普通电脑唤醒后 120 秒内 TCP 3389 未响应。若目标是虚拟机，请在中继端登记虚拟机 IP，再为此账号选择「授权唤醒」。	普通電腦喚醒後 120 秒內 TCP 3389 未回應。若目標是虛擬機器，請在中繼端登記虛擬機器 IP，再為此帳號選擇「授權喚醒」。	No TCP 3389 response after 120 seconds. For a VM, register its IP on the relay and grant wake permission.
+中继无法发送唤醒包，请检查中继电脑的内网连接。	中繼無法發送喚醒包，請檢查中繼電腦的內網連線。	Could not send the wake packet. Check the relay LAN connection.
+该目标正忙或中继已达并发上限。访问多台电脑需使用 V4.9 或更高版本的中继。	該目標正忙或中繼已達並發上限。訪問多台電腦需使用 V4.9 或更高版本的中繼。	Target busy or relay full. Multiple desktops require relay 4.9 or later.
+目标已就绪，正在等待 Windows 远程桌面接入。	目標已就緒，正在等待 Windows 遠端桌面接入。	Target ready. Waiting for Remote Desktop.
+连接准备已停止。	連線準備已停止。	Connection preparation stopped.
+账号可用中英文、数字、点、下划线、@ 和短横线，最多 48 个字符。	帳號可用中英文、數字、點、下劃線、@ 和短橫線，最多 48 個字符。	Use up to 48 letters, Chinese characters, digits, dots, underscores, @ or hyphens.
+请填写目标电脑的内网 IPv4 地址。	請填寫目標電腦的內網 IPv4 地址。	Enter the target's private IPv4 address.
+请填写中继所在内网的有效 IPv4 地址，最后一段为 2 至 254。	請填寫中繼所在內網的有效 IPv4 地址，最後一段為 2 至 254。	Use a valid address on the relay LAN ending in 2 through 254.
+请填写有效的有线网卡 MAC，或留空仅连接。	請填寫有效的有線網路卡 MAC，或留空僅連線。	Enter a wired NIC MAC or leave blank for online access only.
+不能使用全零或组播 MAC 地址。	不能使用全零或組播 MAC 地址。	An all-zero or multicast MAC is invalid.
+请填写中继密码。	請填寫中繼密碼。	Enter the relay password.
+设备	裝置	Device
+已停用	已停用	Disabled
+已到期	已到期	Expired
+可用	可用	Active
+ 台电脑	 台電腦	 PCs
+单次时长请填 0 到 525600 分钟。	單次時長請填 0 到 525600 分鐘。	Enter 0 to 525600 minutes.
+每行一个 IP，空格后可加 MAC 或「设备」。	每行一個 IP，空格後可加 MAC 或「裝置」。	Use one IP per line, optionally followed by a space and a MAC or Device.
+重复的授权 IP 	重復的授權 IP 	Duplicate IP 
+请至少填写一个允许访问的电脑 IP。	請至少填寫一個允許訪問的電腦 IP。	Enter at least one allowed target IP.
+请设置 10 到 128 个字符的中继密码。	請設置 10 到 128 個字符的中繼密碼。	Use 10 to 128 characters for the relay password.
+用户已更改，请重新选择。	使用者已更改，請重新選擇。	This user has changed. Select it again.
+该账号已存在。	該帳號已存在。	Account already exists.
+请选择设备类型。	請選擇裝置類型。	Select a device type.
+请填写内网宿主机 IP 或 DNS 名称。	請填寫內網主機 IP 或 DNS 名稱。	Enter the LAN host IP or DNS name.
+请填写宿主机的 IP 或 DNS 名称。	請填寫主機的 IP 或 DNS 名稱。	Enter the host IP or DNS name.
+宿主机关机后，本机中继也会停止。请在另一台常开电脑运行中继并填写宿主机 IP。	主機關機後，本機中繼也會停止。請在另一台常開電腦運行中繼並填寫主機 IP。	The relay stops when its host powers off. Use a different always-on PC and enter the host IP.
+连带唤醒宿主机需要填写内网 IP。本机或 DNS 名称请留空物理 MAC。	連帶喚醒主機需要填寫內網 IP。本機或 DNS 名稱請留空物理 MAC。	To wake the host, enter its LAN IP. For a local host or DNS name, leave the MAC blank.
+虚拟机 IP 与宿主机地址不能相同。	虛擬機器 IP 與主機地址不能相同。	VM and host IPs must differ.
+请填写有效的虚拟机 UUID。	請填寫有效的虛擬機器 UUID。	Enter a valid VM UUID.
+ESXi 主机需要物理网卡的 MAC。	ESXi 主機需要物理網路卡的 MAC。	Enter the MAC of the ESXi physical NIC.
+请填写 ESXi 管理账号和密码。	請填寫 ESXi 管理帳號和密碼。	Enter the ESXi account and password.
+Hyper-V 账号和密码请一起填写或一起留空。	Hyper-V 帳號和密碼請一起填寫或一起留空。	Fill in both Hyper-V credentials or leave both blank.
+本地 Hyper-V 使用运行中继的 Windows 身份，请将账号和密码留空。	本地 Hyper-V 使用運行中繼的 Windows 身份，請將帳號和密碼留空。	Local Hyper-V uses the relay's Windows identity. Leave credentials blank.
+请填写完整的 SHA-256 证书指纹，或留空使用系统信任。	請填寫完整的 SHA-256 憑證指紋，或留空使用系統信任。	Enter the full SHA-256 thumbprint or leave blank for system trust.
+该 IP 已登记，请选择对应条目编辑。	該 IP 已登記，請選擇對應條目編輯。	This IP is registered. Select the entry to edit it.
+本机网关证书记录无效。	本機閘道憑證記錄無效。	Invalid local gateway certificate record.
+请先点击「网关证书」完成本机 HTTPS 配置，或检查证书有效期。	請先按一下「閘道憑證」完成本機 HTTPS 設定，或檢查憑證有效期。	Click Certificate to set up local HTTPS or check certificate validity.
+网关证书创建失败。	閘道憑證建立失敗。	Could not create the gateway certificate.
+已登记本机网关证书。	已登記本機閘道憑證。	Local gateway certificate registered.
+证书与本程序的网关记录不匹配，未移除。	憑證與本程式的閘道記錄不匹配，未移除。	Certificate mismatch. The certificate was not removed.
+本机 RD 网关协商未通过。请检查网关证书、令牌和目标地址。	本機 RD 閘道協商未透過。請檢查閘道憑證、令牌和目標地址。	Local RD Gateway negotiation failed. Check the certificate, token and target.
+本机网关请求太长。	本機閘道請求太長。	Local gateway request too long.
+本机网关请求头太长。	本機閘道請求頭太長。	Local gateway headers too long.
+Windows 未接受本机网关证书。请检查当前用户的证书信任和有效期。	Windows 未接受本機閘道憑證。請檢查當前使用者的憑證信任和有效期。	Windows rejected the gateway certificate. Check trust and expiry for this user.
+本机 RD 网关等待第二条 HTTPS 通道超时。	本機 RD 閘道等待第二條 HTTPS 通道超時。	Timed out waiting for the second HTTPS channel.
+界面语言	介面語言	Language
+无法保存语言选择，本次切换仅在关闭程序前有效。	無法儲存語言選擇，本次切換僅在關閉程式前有效。	Unable to save your language. This choice applies until you exit.
+正在运行	執行中	Running
+Windows 服务	Windows 服務	Windows service
+安装服务	安裝服務	Install service
+删除服务	移除服務	Remove service
+未安装	未安裝	Not installed
+服务已停止	服務已停止	Stopped
+服务运行中	服務執行中	Running
+正在更新服务状态…	正在更新服務狀態…	Updating service…
+同名服务由其他程序管理	同名服務由其他程式管理	Service name in use
+请使用安装服务的 Windows 账号	請使用安裝服務的 Windows 帳號	Use the installing Windows account
+启动服务	啟動服務	Start service
+停止服务	停止服務	Stop service
+关闭窗口后服务继续运行。	關閉視窗後服務繼續執行。	The service keeps running when you close this window.
+请先停止窗口中继，再安装服务。	請先停止視窗中繼，再安裝服務。	Stop the desktop relay before installing the service.
+启动服务时应用当前配置并恢复开机自启。	啟動服務時套用目前設定並恢復開機自動啟動。	Starting applies your settings and restores automatic startup.
+停止服务后可修改账号、设备和来源限制。	停止服務後可修改帳號、裝置與來源限制。	Stop the service to edit accounts, devices and allowed source.
+安装后自动启动，Windows 无人登录时也可运行。	安裝後自動啟動，Windows 無人登入時也可執行。	Starts automatically, even when nobody is signed in.
+正在等待管理员授权或服务响应…	正在等待系統管理員授權或服務回應…	Waiting for administrator approval or service response…
+已取消管理员授权。	已取消系統管理員授權。	Administrator approval cancelled.
+请使用原 Windows 管理员账号授权，确保服务可读取原配置。	請使用原 Windows 系統管理員帳號授權，確保服務可讀取原設定。	Approve with the original Windows administrator account to access its settings.
+服务操作失败，请检查服务配置和端口。错误代码 	服務操作失敗，請檢查服務設定與連接埠。錯誤代碼 	Service operation failed. Check configuration and port. Error 
+已安装并启动服务，已启用开机自启。	已安裝並啟動服務，已啟用開機自動啟動。	Service installed and started. Automatic startup enabled.
+已删除服务，保留原有配对、用户和设备配置。	已移除服務，保留原有配對、使用者與裝置設定。	Service removed. Pairing, users and devices are preserved.
+已启动服务，已启用开机自启。	已啟動服務，已啟用開機自動啟動。	Service started. Automatic startup enabled.
+已停止服务并暂停开机自启。	已停止服務並暫停開機自動啟動。	Service stopped. Automatic startup paused.
+删除服务将断开所有连接。保留原有配对、账号和设备。是否继续？	移除服務將中斷所有連線。保留原有配對、帳號與裝置。是否繼續？	Remove the service and disconnect all sessions? Existing pairing, accounts and devices will be kept.
+停止服务将断开所有连接并暂停开机自启。是否继续？	停止服務將中斷所有連線並暫停開機自動啟動。是否繼續？	Stop the service, disconnect all sessions and pause automatic startup?
+服务已安装	服務已安裝	Service installed
+已有同名目录或服务，请检查安装状态。	已有同名資料夾或服務，請檢查安裝狀態。	Service or installation folder already exists. Check installation status.
+服务正在运行，关闭此窗口不会中断连接。	服務執行中，關閉此視窗不會中斷連線。	Service running. Closing this window keeps sessions open.
+服务状态不可用。请检查 Windows 服务管理器及当前账号。	服務狀態無法使用。請檢查 Windows 服務管理員及目前帳號。	Service status unavailable. Check Windows Services and your account.
+请在服务操作结束后再关闭窗口。	請在服務操作結束後再關閉視窗。	Wait for the service operation to finish before closing.
