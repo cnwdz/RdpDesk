@@ -1,6 +1,8 @@
 # RdpDesk 远程桌面中继
 
-[下载 Windows 版 V4.12](https://github.com/cnwdz/RdpDesk/releases/download/v4.12/RdpDesk-V4.12.zip) · [版本说明与校验值](https://github.com/cnwdz/RdpDesk/releases/tag/v4.12) · [使用说明](使用说明.txt)
+[下载 Windows 版 V4.13](https://github.com/cnwdz/RdpDesk/releases/download/v4.13/RdpDesk-V4.13.zip) · [版本说明与校验值](https://github.com/cnwdz/RdpDesk/releases/tag/v4.13) · [使用说明](使用说明.txt)
+
+V4.13 修复中继用户管理的目标 IP 校验，授权规则支持中继可访问的 10/8、172.16/12 和 192.168/16 私有 IPv4 地址。
 
 在外办公时，如果办公室电脑已经关机，RdpDesk 可以让局域网里的一台常开 Windows 电脑代为唤醒它。目标电脑就绪后，控制端会打开 Windows 自带的远程桌面。管理员可以按账号指定允许连接的电脑、唤醒权限、有效期和单次使用时长。
 
@@ -20,7 +22,7 @@
 | 在同一局域网内，或已通过 VPN 接入 | VPN / 内网 | 在中继端指定允许的控制端地址，配对后按权限连接或唤醒。 |
 | 需要访问公网中继 | 公网端口映射 | 在网关将选定的外部 TCP 端口映射至中继 TCP 45883。外部端口默认 5000，可修改。 |
 
-> **下载前请核对网段。** V4.12 公开版的中继及目标地址范围是 `192.168.1.2` 至 `192.168.1.254`，VPN 客户端范围是 `10.8.0.1` 至 `10.8.0.254`。其他 /24 网络可按下文重新编译。局域网直连支持其他私有 IPv4 网段。
+> **下载前请核对网段。** V4.13 公开版的中继及目标地址范围是 `192.168.1.2` 至 `192.168.1.254`，VPN 客户端范围是 `10.8.0.1` 至 `10.8.0.254`。其他 /24 网络可按下文重新编译。局域网直连支持其他私有 IPv4 网段。
 
 ## 第一次使用中继
 
@@ -40,7 +42,7 @@ ESXi 主机支持唤醒。连接 Windows 虚拟机时请填写来宾系统的 IP
 src\build.cmd
 ```
 
-两个程序生成在 `V412` 目录。安装 Python 3 后可运行 `python src\package.py` 生成 ZIP 并校验内容。
+两个程序生成在 `V413` 目录。安装 Python 3 后可运行 `python src\package.py` 生成 ZIP 并校验内容。
 
 其他 /24 网络请同步修改 [src/Session.cs](src/Session.cs) 中的 `RelayPrefix` 与 `VpnPrefix`。使用私有网段的前三段数字，保留末尾的点。广播地址由中继网段自动生成。重新编译并同时更新两端。请勿提交本地网络配置。
 

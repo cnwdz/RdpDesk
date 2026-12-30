@@ -26,8 +26,8 @@ namespace RdpDesk
             IPAddress ip;
             value=value.Trim();
             if(value=="")throw new FormatException(Ui.T("请填写目标电脑的内网 IPv4 地址。"));
-            if(!IPAddress.TryParse(value,out ip) || !Site.IsHost(ip) || ip.ToString()!=value)
-                throw new FormatException(Ui.T("请填写中继所在内网的有效 IPv4 地址，最后一段为 2 至 254。"));
+            if(!IPAddress.TryParse(value,out ip) || !Site.IsPrivateTarget(ip) || ip.ToString()!=value)
+                throw new FormatException(Ui.T("请填写中继能够访问的目标电脑内网 IPv4 地址（10/8、172.16/12 或 192.168/16）。"));
             return value;
         }
         internal static string ParseMac(string value)

@@ -1207,7 +1207,7 @@ class Checks
                 Console.WriteLine("PASS: protected service snapshot preserves identity, source filter, accounts and devices.");
             }
             if(Environment.GetEnvironmentVariable("RDPDESK_TEST_SCM")!="1")return;
-            Assert(ServiceSetup.Name=="RdpDeskRelayTest412" && ServiceSetup.State()==ServiceState.Absent &&
+            Assert(ServiceSetup.Name=="RdpDeskRelayTest413" && ServiceSetup.State()==ServiceState.Absent &&
                 !Directory.Exists(ServiceSetup.Folder),"test service already exists");
             try
             {
@@ -1263,6 +1263,12 @@ class Checks
             users.Save(null,"office",secret,false,0,DateTime.MaxValue,"192.168.1.68");
             users=new Users(db,()=>now);
             Assert(users.List().Count==2,"user persistence");
+            foreach(var address in new[]{"10.0.0.1","10.255.255.254","172.16.0.1","172.31.255.254","192.168.1.1","192.168.254.254"})
+                Assert(AccessRequest.ParseIp(address)==address,"all private target ranges");
+            bool publicTargetRejected=false;
+            try {AccessRequest.ParseIp("8.8.8.8");}catch(FormatException){publicTargetRejected=true;}
+            Assert(publicTargetRejected,"public target rejected");
+            Console.WriteLine("PASS: relay user target IP accepts all RFC1918 private ranges, not only the relay subnet.");
             ServiceLifecycle(name,pair,fixture);
             var control=new Desk(false,name+".client",fixture);
             control.Import(pair.Code);

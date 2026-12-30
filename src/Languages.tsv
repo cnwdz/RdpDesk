@@ -95,8 +95,8 @@ ESXi 证书 SHA-256 指纹（留空使用系统信任）	ESXi 憑證 SHA-256 指
 程序无法启动。	程式無法啟動。	Unable to start the application. 
 在「Windows 凭据」中查找 TERMSRV/目标IP，可编辑或删除远程桌面账号和密码。	在「Windows 認證」中尋找 TERMSRV/目標IP，可編輯或刪除遠端桌面帳號和密碼。	In Windows Credentials, look for TERMSRV/ followed by the target IP to edit or delete the saved sign-in.
 请在控制面板中打开「凭据管理器」→「Windows 凭据」。	請在控制面板中開啟「認證管理員」→「Windows 認證」。	Open Credential Manager in Control Panel and choose Windows Credentials.
-远程桌面中继  ·  中继端 4.12	遠端桌面中繼  ·  中繼端 4.12	Remote Desktop Relay  ·  Server 4.12
-远程桌面中继  ·  控制端 4.12	遠端桌面中繼  ·  控制端 4.12	Remote Desktop Relay  ·  Client 4.12
+远程桌面中继  ·  中继端 4.13	遠端桌面中繼  ·  中繼端 4.13	Remote Desktop Relay  ·  Server 4.13
+远程桌面中继  ·  控制端 4.13	遠端桌面中繼  ·  控制端 4.13	Remote Desktop Relay  ·  Client 4.13
 在目标所在的局域网内保持运行	在目標所在的區域網路內保持運行	Keep this PC on the target LAN
 允许连接的控制端 VPN 地址	允許連線的控制端 VPN 地址	Allowed client VPN address
 本机内网地址	本機內網地址	Local address
@@ -392,7 +392,7 @@ ESXi 的 TLS 验证失败。请核对证书、主机名和 SHA-256 指纹。	ESX
 连接准备已停止。	連線準備已停止。	Connection preparation stopped.
 账号可用中英文、数字、点、下划线、@ 和短横线，最多 48 个字符。	帳號可用中英文、數字、點、下劃線、@ 和短橫線，最多 48 個字符。	Use up to 48 letters, Chinese characters, digits, dots, underscores, @ or hyphens.
 请填写目标电脑的内网 IPv4 地址。	請填寫目標電腦的內網 IPv4 地址。	Enter the target's private IPv4 address.
-请填写中继所在内网的有效 IPv4 地址，最后一段为 2 至 254。	請填寫中繼所在內網的有效 IPv4 地址，最後一段為 2 至 254。	Use a valid address on the relay LAN ending in 2 through 254.
+请填写中继能够访问的目标电脑内网 IPv4 地址（10/8、172.16/12 或 192.168/16）。	請填寫中繼能夠訪問的目標電腦內網 IPv4 地址（10/8、172.16/12 或 192.168/16）。	Enter a private IPv4 address reachable by the relay (10/8, 172.16/12 or 192.168/16).
 请填写有效的有线网卡 MAC，或留空仅连接。	請填寫有效的有線網路卡 MAC，或留空僅連線。	Enter a wired NIC MAC or leave blank for online access only.
 不能使用全零或组播 MAC 地址。	不能使用全零或組播 MAC 地址。	An all-zero or multicast MAC is invalid.
 请填写中继密码。	請填寫中繼密碼。	Enter the relay password.

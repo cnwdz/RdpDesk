@@ -94,6 +94,14 @@ namespace RdpDesk
         internal const string VpnPrefix = "10.8.0.";
         internal static IPAddress Broadcast { get { return IPAddress.Parse(RelayPrefix+"255"); } }
         internal const int Port = 45883;
+        // Relay account targets may be on any RFC1918 network reachable by the relay.
+        internal static bool IsPrivateTarget(IPAddress address)
+        {
+            if(address==null || address.AddressFamily!=AddressFamily.InterNetwork) return false;
+            byte[] b=address.GetAddressBytes();
+            return b[0]==10 || (b[0]==172 && b[1]>=16 && b[1]<=31) || (b[0]==192 && b[1]==168);
+        }
+
         internal static bool IsHost(IPAddress address)
         {
             if(address == null || address.AddressFamily != AddressFamily.InterNetwork) return false;
@@ -109,8 +117,7 @@ namespace RdpDesk
             if(IPAddress.TryParse(value,out ip) && ip.AddressFamily==AddressFamily.InterNetwork && ip.ToString()==value)
             {
                 var b=ip.GetAddressBytes();
-                if(b[0]==10 || (b[0]==172 && b[1]>=16 && b[1]<=31) || (b[0]==192 && b[1]==168))
-                    return value;
+                if(IsPrivateTarget(ip)) return value;
             }
             throw new FormatException(Ui.T("请填写目标电脑的内网 IPv4 地址，例如 192.168.X.X、10.X.X.X 或 172.16 至 172.31 网段的地址。"));
         }

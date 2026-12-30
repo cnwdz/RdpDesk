@@ -153,7 +153,7 @@ namespace RdpDesk
     internal static class ServiceSetup
     {
 #if CHECKS
-        internal const string Name="RdpDeskRelayTest412";
+        internal const string Name="RdpDeskRelayTest413";
 #else
         internal const string Name="RdpDeskRelay";
 #endif
