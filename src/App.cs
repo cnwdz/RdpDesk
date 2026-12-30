@@ -14,7 +14,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 
 [assembly: AssemblyTitle("RdpDesk")]
-[assembly: AssemblyVersion("4.14.0.0")]
+[assembly: AssemblyVersion("4.15.0.0")]
 
 namespace RdpDesk
 {
@@ -226,7 +226,7 @@ namespace RdpDesk
             reset=Get<Button>("Reset");
             status=Get<TextBlock>("Status");
             panel=Get<Border>("Panel");
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.14"):Ui.T("远程桌面中继  ·  控制端 4.14");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.15"):Ui.T("远程桌面中继  ·  控制端 4.15");
             if(relay)
             {
                 Get<TextBlock>("Heading").Text=Ui.T("远程桌面中继");
@@ -279,6 +279,7 @@ namespace RdpDesk
             if(relay)
             {
                 selectedAddress=pair==null?null:pair.Host;
+                Get<DockPanel>("ListenerRow").Visibility=Visibility.Visible;
                 Get<DockPanel>("AdapterRow").Visibility=Visibility.Visible;
                 Get<ComboBox>("Adapter").SelectionChanged+=delegate {
                     if(changingAdapters)return;
@@ -288,7 +289,7 @@ namespace RdpDesk
                     ShowAddress(chosen.Address);
                     if(pair!=null && !pair.Host.Equals(chosen.Address))
                         Set(Ui.T("已选择新的中继地址。启动后请重新配对并核对网关映射。"));
-                    else Set(Ui.T("确认所选网卡后启动中继。"));
+                    else Set(Ui.T("已选择配对和唤醒网卡。"));
                 };
                 Get<Button>("RefreshAdapters").Click+=delegate {Mode();};
                 InitServices();
@@ -464,7 +465,7 @@ namespace RdpDesk
         private void RefreshLanguage(int previous)
         {
             Ui.Apply(Window);
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.14"):Ui.T("远程桌面中继  ·  控制端 4.14");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.15"):Ui.T("远程桌面中继  ·  控制端 4.15");
             foreach(string name in new[]{"Heading","Intro","PowerHint","PeerLabel","PeerHint","HereLabel","Hint","Here","Status"})
             {
                 var block=Get<TextBlock>(name);
@@ -515,7 +516,7 @@ namespace RdpDesk
             {
                 Get<TextBlock>("PeerHint").Text=Internet?Ui.T("可留空，或填写控制端出口 IP"):Ui.T("控制端内网 IP 或 VPN 地址");
                 Get<TextBlock>("PeerLabel").Text=Internet?Ui.T("限制来源 IPv4（可选）"):Ui.T("允许的控制端 IP（VPN 或局域网）");
-                Get<TextBlock>("HereLabel").Text=Internet?Ui.T("网关映射到此地址"):Ui.T("本机中继地址");
+                Get<TextBlock>("HereLabel").Text=Ui.T("配对与唤醒网卡");
             }
             else
             {
@@ -524,14 +525,14 @@ namespace RdpDesk
                 Get<TextBlock>("Hint").Text=Ui.T("连接时请保持本窗口开启。");
             }
             if(!Locate()) return;
-            if(relay) Set(Internet?Ui.T("将网关外部 TCP 端口映射到上方地址。来源留空时，仍会校验配对和账号权限。"):Ui.T("填写控制端实际使用的 VPN 或内网 IP，启动后复制配对码。"));
+            if(relay) Set(Internet?Ui.T("网关可映射到任一本机 IPv4 地址的 TCP 45883。下方网卡用于配对和唤醒。"):Ui.T("填写控制端实际使用的 VPN 或内网 IP，启动后复制配对码。"));
             else Set(pair==null?Ui.T("请输入中继账号和密码，粘贴中继端提供的配对码。"):
                 Internet?Ui.T("请填写网关公网 IPv4 与映射的外部端口。"):Ui.T("已配对，点击连接后会按需唤醒目标电脑。"));
         }
         private void ShowAddress(IPAddress address)
         {
             local=address;
-            here.Text=address==null?Ui.T("未连接"):address.ToString()+(relay?":"+Site.Port:"");
+            here.Text=address==null?Ui.T("未连接"):address.ToString();
         }
         private bool LocateRelay()
         {
@@ -550,6 +551,11 @@ namespace RdpDesk
             if(choice!=null)selectedAddress=choice.Address;
             ShowAddress(choice==null?null:choice.Address);
             if(choice!=null)return true;
+            if(pair!=null && pair.Identity!=null)
+            {
+                Set(Ui.T("原配对地址暂不可用。中继仍可监听所有网卡，请选择可用地址以更新配对和唤醒设置。"),true);
+                return false;
+            }
             Set(items.Count==0?Ui.T("没有可用的内网 IPv4 地址。请连接有线网络或 Wi-Fi 后点击「刷新网卡」。"):
                 Ui.T("原中继地址已不可用。请恢复原网卡或从列表选择新地址。更换地址后需重新配对。"),true);
             return false;
@@ -666,9 +672,13 @@ namespace RdpDesk
             catch(IOException) {Set(Ui.T("无法删除配对记录。"),true);}
             catch(UnauthorizedAccessException) {Set(Ui.T("没有权限删除配对记录。"),true);}
         }
+        private bool CanStartRelay()
+        {
+            return Locate() || (pair!=null && pair.Identity!=null);
+        }
         private void Start()
         {
-            if(!Locate()) return;
+            if(!CanStartRelay()) return;
             if(users.List().Count==0){Set(Ui.T("请先在「管理用户」中创建中继账号并设置允许访问的 IP。"),true);return;}
             try
             {
@@ -685,7 +695,7 @@ namespace RdpDesk
                     }));
                 },users,devices);
                 UpdateView();
-                Set(Ui.T("正在监听 ")+server.Endpoint+Ui.T("。")+(source==null?Ui.T("需配对并验证账号。"):Ui.T("仅允许 ")+source+Ui.T(" 的配对连接。")),false,true);
+                Set(Ui.T("已在所有 IPv4 网卡监听 TCP 45883。")+(source==null?Ui.T("需配对并验证账号。"):Ui.T("仅允许 ")+source+Ui.T(" 的配对连接。")),false,true);
             }
             catch(FormatException ex){Set(ex.Message,true);}
             catch(SocketException ex) {Set(Ui.T("启动失败，请检查本机网卡和 TCP 45883。错误代码 ")+ex.ErrorCode,true);}

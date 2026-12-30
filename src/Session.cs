@@ -97,7 +97,7 @@ namespace RdpDesk
             return b[0]==10 || (b[0]==172 && b[1]>=16 && b[1]<=31) || (b[0]==192 && b[1]==168);
         }
 
-        // Pairing identifies one private listener, independent of the subnet size.
+        // Pairing advertises a specific private address to VPN and LAN clients.
         internal static bool IsHost(IPAddress address){return IsPrivateTarget(address);}
         internal static string LanTarget(string input)
         {
@@ -403,8 +403,10 @@ namespace RdpDesk
         internal int ActiveCount { get { lock(gate)return activeTargets.Count; } }
         private volatile bool stopped;
         internal IPEndPoint Endpoint { get {return (IPEndPoint)listener.LocalEndpoint;} }
-        internal RdpSession(Pairing pair,IPAddress source,Action<string> report,Users users,Devices devices)
-            :this(pair,source,report,new IPEndPoint(pair.Host,Site.Port),users,
+        // One IPv4 wildcard listener also covers adapters that come up after startup.
+        // The private pairing address still identifies the LAN used for wake broadcasts.
+        internal RdpSession(Pairing pair,IPAddress source,Action<string> report,Users users,Devices devices,int port=Site.Port)
+            :this(pair,source,report,new IPEndPoint(IPAddress.Any,port),users,
                 (ip,mac)=>new WakePlan(pair.Host,new IPEndPoint(IPAddress.Parse(ip),3389),mac),devices) {}
         internal RdpSession(Pairing pair,IPAddress source,Action<string> report,IPEndPoint local,Users users,Func<string,string,WakePlan> planFor,
             Devices devices=null,Func<Device,Func<bool>,Phase> power=null)

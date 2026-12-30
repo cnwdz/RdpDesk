@@ -9,11 +9,11 @@ if /i "%~1"=="core" (
   del core.dll
   goto done
 )
-if not exist "..\V414" mkdir "..\V414"
+if not exist "..\V415" mkdir "..\V415"
 set "FILES=/resource:Desk.xaml,Desk.xaml /resource:Users.xaml,Users.xaml /resource:Devices.xaml,Devices.xaml Language.cs DeviceManager.cs LocalGateway.cs LanInterface.cs Session.cs WakePlan.cs Users.cs VirtualPower.cs SavedLogin.cs Manager.cs ServiceHost.cs ServicePanel.cs App.cs"
 set "GUI=/target:winexe /win32manifest:app.manifest /win32icon:Desk.ico"
-"%FX%\csc.exe" %FLAGS% %GUI% /out:..\V414\RdpControl.exe %FILES% || goto failed
-"%FX%\csc.exe" %FLAGS% %GUI% /define:RELAY /out:..\V414\RdpRelay.exe %FILES% || goto failed
+"%FX%\csc.exe" %FLAGS% %GUI% /out:..\V415\RdpControl.exe %FILES% || goto failed
+"%FX%\csc.exe" %FLAGS% %GUI% /define:RELAY /out:..\V415\RdpRelay.exe %FILES% || goto failed
 if /i "%~1"=="test" (
  "%FX%\csc.exe" %FLAGS% /define:CHECKS /target:exe /main:Checks /out:Checks.exe %FILES% Checks.cs || goto failed
  Checks.exe || goto failed

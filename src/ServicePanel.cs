@@ -39,7 +39,7 @@ namespace RdpDesk
         private void ServiceInfo()
         {
             if(serviceState==ServiceState.Running && local==null)
-                Set(Ui.T("中继正在等待配置的内网地址。请检查网卡，或停止服务后选择新地址。"),true);
+                Set(Ui.T("服务正在监听所有 IPv4 网卡。原配对地址不可用，内网配对和唤醒可能受影响。"),true);
             else if(serviceState==ServiceState.Running)
                 Set(Ui.T("服务正在运行，关闭此窗口不会中断连接。"),false,true);
             else if(serviceState==ServiceState.Stopped)Set(Ui.T("启动服务时应用当前配置并恢复开机自启。"));
@@ -80,11 +80,12 @@ namespace RdpDesk
         }
         private IPAddress PrepareRelay()
         {
-            var source=ServiceData.ParseSource(Internet,peer.Text,local);
+            var advertised=local??pair.Host;
+            var source=ServiceData.ParseSource(Internet,peer.Text,advertised);
             SaveSettings();
-            if(pair==null || pair.Identity==null || pair.Identity.NotAfter<=DateTime.Now || !pair.Host.Equals(local))
+            if(pair==null || pair.Identity==null || pair.Identity.NotAfter<=DateTime.Now || !pair.Host.Equals(advertised))
             {
-                var next=Pairing.Create(local);
+                var next=Pairing.Create(advertised);
                 next.Save(file);
                 pair=next;
             }
@@ -103,7 +104,7 @@ namespace RdpDesk
             {
                 if(action=="install" || action=="start")
                 {
-                    if(!Locate())return;
+                    if(!CanStartRelay())return;
                     if(users.List().Count==0){Set(Ui.T("请先在「管理用户」中创建中继账号并设置允许访问的 IP。"),true);return;}
                     PrepareRelay();
                 }

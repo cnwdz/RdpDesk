@@ -1188,6 +1188,30 @@ class Checks
         }
         Console.WriteLine("PASS: isolated RD Gateway profile, pinned test TLS, WebSocket and dual HTTPS, bidirectional data, rejected wrong ticket/IP/port, cleanup.");
     }
+    static void WildcardListener(Pairing pair)
+    {
+        // Port 0 selects a free test port. Only loopback is authorized.
+        using(var server=new RdpSession(pair,IPAddress.Loopback,s=>{},null,null,0))
+        {
+            var endpoint=server.Endpoint;
+            Assert(endpoint.Address.Equals(IPAddress.Any) && endpoint.Port>0 && Site.Port==45883,"unexpected listener");
+            pair.CheckRelay(new IPEndPoint(IPAddress.Loopback,endpoint.Port),IPAddress.Loopback);
+            pair.CheckRelay(new IPEndPoint(IPAddress.Parse("127.0.0.2"),endpoint.Port),IPAddress.Loopback);
+            using(var refused=RdpSession.Connect(new IPEndPoint(IPAddress.Loopback,endpoint.Port),IPAddress.Parse("127.0.0.2")))
+            {
+                refused.ReceiveTimeout=3000;
+                bool closed=false;
+                try {closed=refused.GetStream().ReadByte()<0;}
+                catch(IOException e)
+                {
+                    var cause=e.InnerException as SocketException;
+                    closed=cause!=null && cause.SocketErrorCode==SocketError.ConnectionReset;
+                }
+                Assert(closed,"source restriction was not enforced on wildcard listener");
+            }
+        }
+        Console.WriteLine("PASS: wildcard IPv4 listener, two local destination addresses, TLS and rejected nonmatching source.");
+    }
     static void NetworkBindings(string file)
     {
         var other=new LanInterface("Hyper-V",IPAddress.Parse("172.27.32.1"),IPAddress.Parse("255.255.240.0"),false,false);
@@ -1219,7 +1243,7 @@ class Checks
             var here=(TextBlock)relayUi.Window.FindName("Here");
             Assert(box.IsEnabled && box.SelectedItem==lan,"default listener");
             box.SelectedItem=other;
-            Assert(here.Text==other.Address+":45883","selection not used");
+            Assert(here.Text==other.Address.ToString(),"selection not used");
             var chosen=Pairing.Create(other.Address);
             using(chosen.Identity)
             {
@@ -1313,7 +1337,7 @@ class Checks
                 Console.WriteLine("PASS: protected service snapshot preserves identity, source filter, accounts and devices.");
             }
             if(Environment.GetEnvironmentVariable("RDPDESK_TEST_SCM")!="1")return;
-            Assert(string.Equals(ServiceSetup.Name,"RdpDeskRelayTest414",StringComparison.Ordinal) && ServiceSetup.State()==ServiceState.Absent &&
+            Assert(string.Equals(ServiceSetup.Name,"RdpDeskRelayTest415",StringComparison.Ordinal) && ServiceSetup.State()==ServiceState.Absent &&
                 !Directory.Exists(ServiceSetup.Folder),"test service already exists");
             try
             {
@@ -1361,6 +1385,7 @@ class Checks
             var pair=Pairing.Load(name);
             Assert(pair!=null && pair.Identity!=null && pair.Identity.HasPrivateKey,"identity persistence");
             Func<bool,IPAddress> fixture=host=>host?pair.Host:IPAddress.Parse("10.8.0.10");
+            WildcardListener(pair);
             Languages(name+".ui",pair,fixture);
             LanConnections(name+".lan",pair);
             DesktopSaving(name+".desktop",pair,fixture);

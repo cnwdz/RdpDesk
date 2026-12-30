@@ -162,6 +162,10 @@
    </DockPanel>
    <Border x:Name="LocalRow" BorderBrush="#DFE8F3" BorderThickness="0,1,0,0" Padding="0,5,0,0">
     <StackPanel>
+     <DockPanel x:Name="ListenerRow" Visibility="Collapsed" Margin="0,2,0,8">
+      <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Ui480}" Foreground="#234B77" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      <TextBlock Text="{DynamicResource Ui479}" Style="{StaticResource Subtitle}" VerticalAlignment="Center"/>
+     </DockPanel>
      <DockPanel>
      <TextBlock x:Name="Here" DockPanel.Dock="Right" Foreground="#234B77" FontFamily="Consolas" FontSize="17" VerticalAlignment="Center" />
      <TextBlock x:Name="HereLabel" Text="{DynamicResource Ui39}" Style="{StaticResource Subtitle}" VerticalAlignment="Center"/>

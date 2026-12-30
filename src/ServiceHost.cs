@@ -31,7 +31,7 @@ namespace RdpDesk
             if(!IPAddress.TryParse(value,out address) || address.AddressFamily!=AddressFamily.InterNetwork ||
                 address.ToString()!=value || IPAddress.IsLoopback(address) ||
                 address.GetAddressBytes()[0]==0 || address.GetAddressBytes()[0]>=224 ||
-                (!wan && (!Site.IsRelaySource(address) || address.Equals(local))))
+                (!wan && (!Site.IsRelaySource(address) || Site.IsRelayItself(value,local))))
                 throw new FormatException(Ui.T(wan?"请填写控制端出口 IPv4，或留空使用配对和账号验证。":"请填写控制端的内网或 VPN 私有 IPv4 地址，不能填写中继本机。"));
             return address;
         }
@@ -112,8 +112,7 @@ namespace RdpDesk
             try
             {
 #if CHECKS
-                active=new RdpSession(data.Pair,null,t=>{},new IPEndPoint(IPAddress.Loopback,0),data.Users,
-                    (ip,mac)=>{throw new InvalidOperationException();},data.Devices);
+                active=new RdpSession(data.Pair,IPAddress.Loopback,t=>{},data.Users,data.Devices,0);
 #else
                 active=new RdpSession(data.Pair,data.Source,t=>{},data.Users,data.Devices);
 #endif
@@ -153,7 +152,7 @@ namespace RdpDesk
     internal static class ServiceSetup
     {
 #if CHECKS
-        internal const string Name="RdpDeskRelayTest414";
+        internal const string Name="RdpDeskRelayTest415";
 #else
         internal const string Name="RdpDeskRelay";
 #endif
