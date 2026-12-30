@@ -28,12 +28,19 @@ namespace RdpDesk
                 if(closed || serviceBusy || !Window.IsEnabled)return;
                 var next=ServiceSetup.State();
                 if(next!=serviceState){serviceState=next;UpdateView();ServiceInfo();}
+                if(serviceState==ServiceState.Running && local==null)
+                {
+                    LocateRelay();
+                    ServiceInfo();
+                }
             };
             Window.Loaded+=delegate {servicePoll.Start();ServiceInfo();};
         }
         private void ServiceInfo()
         {
-            if(serviceState==ServiceState.Running)
+            if(serviceState==ServiceState.Running && local==null)
+                Set(Ui.T("中继正在等待配置的内网地址。请检查网卡，或停止服务后选择新地址。"),true);
+            else if(serviceState==ServiceState.Running)
                 Set(Ui.T("服务正在运行，关闭此窗口不会中断连接。"),false,true);
             else if(serviceState==ServiceState.Stopped)Set(Ui.T("启动服务时应用当前配置并恢复开机自启。"));
             else if(serviceState==ServiceState.Inaccessible || serviceState==ServiceState.Foreign)
@@ -47,6 +54,7 @@ namespace RdpDesk
             bool stopped=serviceState==ServiceState.Stopped;
             bool idle=!serviceBusy && server==null;
             bool editable=(absent || stopped) && !serviceBusy;
+            Get<ComboBox>("Adapter").IsEnabled=Get<Button>("RefreshAdapters").IsEnabled=editable && idle;
             var state=Get<TextBlock>("ServiceState");
             state.Text=serviceBusy?Ui.T("正在更新服务状态…"):absent?Ui.T("未安装"):running?Ui.T("服务运行中"):
                 stopped?Ui.T("服务已停止"):serviceState==ServiceState.Foreign?Ui.T("同名服务由其他程序管理"):

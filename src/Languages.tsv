@@ -95,8 +95,8 @@ ESXi 证书 SHA-256 指纹（留空使用系统信任）	ESXi 憑證 SHA-256 指
 程序无法启动。	程式無法啟動。	Unable to start the application. 
 在「Windows 凭据」中查找 TERMSRV/目标IP，可编辑或删除远程桌面账号和密码。	在「Windows 認證」中尋找 TERMSRV/目標IP，可編輯或刪除遠端桌面帳號和密碼。	In Windows Credentials, look for TERMSRV/ followed by the target IP to edit or delete the saved sign-in.
 请在控制面板中打开「凭据管理器」→「Windows 凭据」。	請在控制面板中開啟「認證管理員」→「Windows 認證」。	Open Credential Manager in Control Panel and choose Windows Credentials.
-远程桌面中继  ·  中继端 4.13.1	遠端桌面中繼  ·  中繼端 4.13.1	Remote Desktop Relay  ·  Server 4.13.1
-远程桌面中继  ·  控制端 4.13.1	遠端桌面中繼  ·  控制端 4.13.1	Remote Desktop Relay  ·  Client 4.13.1
+远程桌面中继  ·  中继端 4.14	遠端桌面中繼  ·  中繼端 4.14	Remote Desktop Relay  ·  Server 4.14
+远程桌面中继  ·  控制端 4.14	遠端桌面中繼  ·  控制端 4.14	Remote Desktop Relay  ·  Client 4.14
 在目标所在的局域网内保持运行	在目標所在的區域網路內保持運行	Keep this PC on the target LAN
 允许连接的控制端 VPN 地址	允許連線的控制端 VPN 地址	Allowed client VPN address
 本机内网地址	本機內網地址	Local address
@@ -465,3 +465,15 @@ Windows 服务	Windows 服務	Windows service
 服务正在运行，关闭此窗口不会中断连接。	服務執行中，關閉此視窗不會中斷連線。	Service running. Closing this window keeps sessions open.
 服务状态不可用。请检查 Windows 服务管理器及当前账号。	服務狀態無法使用。請檢查 Windows 服務管理員及目前帳號。	Service status unavailable. Check Windows Services and your account.
 请在服务操作结束后再关闭窗口。	請在服務操作結束後再關閉視窗。	Wait for the service operation to finish before closing.
+刷新网卡	重新整理	Refresh
+中继监听网卡	中繼監聽網路卡	Relay network adapter
+本机来源地址	本機來源位址	Local source IP
+没有可用的内网 IPv4 地址。请连接有线网络或 Wi-Fi 后点击「刷新网卡」。	沒有可用的內網 IPv4 位址。請連接有線網路或 Wi-Fi 後按「重新整理」。	No private IPv4 address is available. Connect Ethernet or Wi-Fi, then click Refresh.
+原中继地址已不可用。请恢复原网卡或从列表选择新地址。更换地址后需重新配对。	原中繼位址已無法使用。請恢復原網路卡或選擇新位址。變更位址後須重新配對。	The previous relay IP is unavailable. Reconnect the adapter or select a new address and pair again.
+已选择新的中继地址。启动后请重新配对并核对网关映射。	已選擇新的中繼位址。啟動後請重新配對並核對閘道轉送。	New relay IP selected. After startup, pair again and check port forwarding.
+所选网卡不支持 IPv4 广播。	所選網路卡不支援 IPv4 廣播。	The selected adapter does not support IPv4 broadcasts.
+确认所选网卡后启动中继。	確認所選網路卡後啟動中繼。	Check the selected adapter before starting the relay.
+中继正在等待配置的内网地址。请检查网卡，或停止服务后选择新地址。	中繼正在等待設定的內網位址。請檢查網路卡，或停止服務再選擇新位址。	Waiting for the configured relay IP. Check the adapter or stop the service to select another IP.
+在能访问目标电脑的内网中运行	在能連線至目標電腦的內網中執行	Run on a network that can reach the target PC.
+填写控制端实际使用的 VPN 或内网 IP，启动后复制配对码。	填寫控制端實際使用的 VPN 或內網 IP，啟動後複製配對碼。	Enter the client VPN or LAN source IP. Start the relay and copy the pairing code.
+请填写控制端的内网或 VPN 私有 IPv4 地址，不能填写中继本机。	請填寫控制端的內網或 VPN 私有 IPv4 位址，不能填寫中繼本機。	Enter the client’s private LAN or VPN IPv4 address. It must differ from the relay IP.

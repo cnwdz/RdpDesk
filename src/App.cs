@@ -14,7 +14,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 
 [assembly: AssemblyTitle("RdpDesk")]
-[assembly: AssemblyVersion("4.13.1.0")]
+[assembly: AssemblyVersion("4.14.0.0")]
 
 namespace RdpDesk
 {
@@ -24,6 +24,10 @@ namespace RdpDesk
         private readonly bool relay;
         private readonly string file;
         private readonly Func<bool,IPAddress> lookup;
+        private readonly Func<List<LanInterface>> adapters;
+        private readonly Func<IPAddress,IPAddress> routeTo;
+        private IPAddress selectedAddress;
+        private bool changingAdapters;
         private readonly TextBox peer,wan,external,target,username;
         private readonly PasswordBox password;
         private readonly CheckBox remember,allowReconnect,useGateway,rememberDesktop;
@@ -126,7 +130,7 @@ namespace RdpDesk
             try
             {
                 string dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RdpDesk");
-                var desk=new Desk(isRelay,Path.Combine(dir,isRelay?"relay2.dat":"control2.dat"),Site.Local);
+                var desk=new Desk(isRelay,Path.Combine(dir,isRelay?"relay2.dat":"control2.dat"),Site.Local,LanInterface.Available,LanInterface.RouteTo);
                 app.Run(desk.Window);
             }
             catch(Exception ex)
@@ -135,12 +139,19 @@ namespace RdpDesk
             }
         }
         private T Get<T>(string name) where T:class {return (T)Window.FindName(name);}
-        internal Desk(bool relay,string file,Func<bool,IPAddress> lookup)
+        internal Desk(bool relay,string file,Func<bool,IPAddress> lookup,Func<List<LanInterface>> adapters=null,Func<IPAddress,IPAddress> routeTo=null)
         {
             this.relay=relay;
             this.file=file;
             Ui.Load(file+".lang");
             this.lookup=lookup;
+            this.adapters=adapters??delegate {
+                var address=lookup(true);
+                var choices=new List<LanInterface>();
+                if(address!=null)choices.Add(new LanInterface("Ethernet",address,null,true,false));
+                return choices;
+            };
+            this.routeTo=routeTo;
             using(var data=Assembly.GetExecutingAssembly().GetManifestResourceStream("Desk.xaml"))
                 Window=(Window)XamlReader.Load(data);
             Ui.Apply(Window);
@@ -215,11 +226,11 @@ namespace RdpDesk
             reset=Get<Button>("Reset");
             status=Get<TextBlock>("Status");
             panel=Get<Border>("Panel");
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13.1"):Ui.T("远程桌面中继  ·  控制端 4.13.1");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.14"):Ui.T("远程桌面中继  ·  控制端 4.14");
             if(relay)
             {
                 Get<TextBlock>("Heading").Text=Ui.T("远程桌面中继");
-                Get<TextBlock>("Intro").Text=Ui.T("在目标所在的局域网内保持运行");
+                Get<TextBlock>("Intro").Text=Ui.T("在能访问目标电脑的内网中运行");
                 Get<TextBlock>("PeerLabel").Text=Ui.T("允许连接的控制端 VPN 地址");
                 Get<TextBlock>("HereLabel").Text=Ui.T("本机内网地址");
                 Get<TextBlock>("Hint").Text=Ui.T("TCP 45883   ·   关闭此窗口会断开连接。");
@@ -265,7 +276,23 @@ namespace RdpDesk
             internet.Checked+=delegate{if(relay){vpnSource=peer.Text;peer.Text=wanSource;} Mode();};
             vpn.Checked+=delegate{if(relay){wanSource=peer.Text;peer.Text=vpnSource;} Mode();};
             lan.Checked+=delegate {Mode();};
-            if(relay)InitServices();
+            if(relay)
+            {
+                selectedAddress=pair==null?null:pair.Host;
+                Get<DockPanel>("AdapterRow").Visibility=Visibility.Visible;
+                Get<ComboBox>("Adapter").SelectionChanged+=delegate {
+                    if(changingAdapters)return;
+                    var chosen=Get<ComboBox>("Adapter").SelectedItem as LanInterface;
+                    if(chosen==null)return;
+                    selectedAddress=chosen.Address;
+                    ShowAddress(chosen.Address);
+                    if(pair!=null && !pair.Host.Equals(chosen.Address))
+                        Set(Ui.T("已选择新的中继地址。启动后请重新配对并核对网关映射。"));
+                    else Set(Ui.T("确认所选网卡后启动中继。"));
+                };
+                Get<Button>("RefreshAdapters").Click+=delegate {Mode();};
+                InitServices();
+            }
             Mode();
             Window.Closing+=delegate(object sender,System.ComponentModel.CancelEventArgs args){
                 if(serviceBusy){args.Cancel=true;Set(Ui.T("请在服务操作结束后再关闭窗口。"),true);return;}
@@ -437,7 +464,7 @@ namespace RdpDesk
         private void RefreshLanguage(int previous)
         {
             Ui.Apply(Window);
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13.1"):Ui.T("远程桌面中继  ·  控制端 4.13.1");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.14"):Ui.T("远程桌面中继  ·  控制端 4.14");
             foreach(string name in new[]{"Heading","Intro","PowerHint","PeerLabel","PeerHint","HereLabel","Hint","Here","Status"})
             {
                 var block=Get<TextBlock>(name);
@@ -497,24 +524,51 @@ namespace RdpDesk
                 Get<TextBlock>("Hint").Text=Ui.T("连接时请保持本窗口开启。");
             }
             if(!Locate()) return;
-            if(relay) Set(Internet?Ui.T("将网关外部 TCP 端口映射到上方地址。来源留空时，仍会校验配对和账号权限。"):Ui.T("填写控制端的 VPN 地址或同一局域网内的 IP，启动后复制配对码。"));
+            if(relay) Set(Internet?Ui.T("将网关外部 TCP 端口映射到上方地址。来源留空时，仍会校验配对和账号权限。"):Ui.T("填写控制端实际使用的 VPN 或内网 IP，启动后复制配对码。"));
             else Set(pair==null?Ui.T("请输入中继账号和密码，粘贴中继端提供的配对码。"):
                 Internet?Ui.T("请填写网关公网 IPv4 与映射的外部端口。"):Ui.T("已配对，点击连接后会按需唤醒目标电脑。"));
         }
-        private bool Locate()
+        private void ShowAddress(IPAddress address)
         {
-            if(!relay && Internet) {local=IPAddress.Any;return true;}
+            local=address;
+            here.Text=address==null?Ui.T("未连接"):address.ToString()+(relay?":"+Site.Port:"");
+        }
+        private bool LocateRelay()
+        {
+            var selector=Get<ComboBox>("Adapter");
+            var items=new List<LanInterface>();
+            try {items=adapters();}
+            catch(System.Net.NetworkInformation.NetworkInformationException) {}
+            var choice=LanInterface.Choose(items,selectedAddress);
+            changingAdapters=true;
             try
             {
-                local=lookup(relay);
-                if(!relay && local==null)local=lookup(true);
+                selector.ItemsSource=items;
+                selector.SelectedItem=choice;
             }
-            catch(System.Net.NetworkInformation.NetworkInformationException) { local=null; }
-            if(!relay)Get<TextBlock>("HereLabel").Text=Site.IsSource(local)?Ui.T("本机 VPN 地址"):Ui.T("本机局域网地址");
-            here.Text=local==null?Ui.T("未连接"):local.ToString()+(relay?":45883":"");
-            if(local!=null) return true;
-            Set(relay?Ui.T("未找到适用的内网网卡，请在目标电脑所在局域网运行中继。"):
-                Ui.T("未找到可连接中继的内网或 VPN 地址。直接访问已开机电脑可选「局域网直连」。"),true);
+            finally {changingAdapters=false;}
+            if(choice!=null)selectedAddress=choice.Address;
+            ShowAddress(choice==null?null:choice.Address);
+            if(choice!=null)return true;
+            Set(items.Count==0?Ui.T("没有可用的内网 IPv4 地址。请连接有线网络或 Wi-Fi 后点击「刷新网卡」。"):
+                Ui.T("原中继地址已不可用。请恢复原网卡或从列表选择新地址。更换地址后需重新配对。"),true);
+            return false;
+        }
+        private bool Locate()
+        {
+            if(relay)return LocateRelay();
+            if(Internet){local=IPAddress.Any;return true;}
+            IPAddress address=null;
+            try
+            {
+                if(pair!=null && routeTo!=null)address=routeTo(pair.Host);
+                else address=lookup(false)??lookup(true);
+            }
+            catch(System.Net.NetworkInformation.NetworkInformationException) {}
+            Get<TextBlock>("HereLabel").Text=Ui.T("本机来源地址");
+            ShowAddress(address);
+            if(address!=null)return true;
+            Set(Ui.T("未找到可连接中继的内网或 VPN 地址。直接访问已开机电脑可选「局域网直连」。"),true);
             return false;
         }
         private void UpdateView()

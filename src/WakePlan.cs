@@ -30,7 +30,7 @@ namespace RdpDesk
         private readonly Stopwatch lastWake=new Stopwatch();
 
         internal WakePlan(IPAddress local,IPEndPoint desktop,string mac)
-            :this(local,desktop,new IPEndPoint(Site.Broadcast,9),120000,3000,1500,mac) {}
+            :this(local,desktop,LanInterface.WakeEndpoint(local),120000,3000,1500,mac) {}
 
         internal WakePlan(IPAddress local,IPEndPoint desktop,IPEndPoint broadcast,int waitMs,int intervalMs,int probeMs,string mac,Func<IPEndPoint,bool> probeOverride=null,int hostWaitMs=300000)
         {
@@ -67,6 +67,7 @@ namespace RdpDesk
 
         private void Broadcast(string addressText)
         {
+            if(broadcast==null)throw new IOException(Ui.T("所选网卡不支持 IPv4 广播。"));
             byte[] address=Array.ConvertAll(addressText.Split('-'),part=>Convert.ToByte(part,16));
             var packet=new byte[102];
             for(int i=0;i<6;++i) packet[i]=255;

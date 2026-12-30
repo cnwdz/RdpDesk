@@ -32,7 +32,7 @@ namespace RdpDesk
                 address.ToString()!=value || IPAddress.IsLoopback(address) ||
                 address.GetAddressBytes()[0]==0 || address.GetAddressBytes()[0]>=224 ||
                 (!wan && (!Site.IsRelaySource(address) || address.Equals(local))))
-                throw new FormatException(Ui.T(wan?"请填写控制端出口 IPv4，或留空使用配对和账号验证。":"请填写控制端的 VPN 地址或同一局域网内的 IPv4 地址，不能填写中继本机。"));
+                throw new FormatException(Ui.T(wan?"请填写控制端出口 IPv4，或留空使用配对和账号验证。":"请填写控制端的内网或 VPN 私有 IPv4 地址，不能填写中继本机。"));
             return address;
         }
         internal ServiceData(string file,DataProtectionScope scope)
@@ -153,7 +153,7 @@ namespace RdpDesk
     internal static class ServiceSetup
     {
 #if CHECKS
-        internal const string Name="RdpDeskRelayTest4131";
+        internal const string Name="RdpDeskRelayTest414";
 #else
         internal const string Name="RdpDeskRelay";
 #endif

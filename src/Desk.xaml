@@ -161,10 +161,23 @@
     </StackPanel>
    </DockPanel>
    <Border x:Name="LocalRow" BorderBrush="#DFE8F3" BorderThickness="0,1,0,0" Padding="0,5,0,0">
-    <DockPanel>
+    <StackPanel>
+     <DockPanel>
      <TextBlock x:Name="Here" DockPanel.Dock="Right" Foreground="#234B77" FontFamily="Consolas" FontSize="17" VerticalAlignment="Center" />
      <TextBlock x:Name="HereLabel" Text="{DynamicResource Ui39}" Style="{StaticResource Subtitle}" VerticalAlignment="Center"/>
-    </DockPanel>
+     </DockPanel>
+     <DockPanel x:Name="AdapterRow" Visibility="Collapsed" Margin="0,7,0,0">
+      <Button x:Name="RefreshAdapters" DockPanel.Dock="Right" Content="{DynamicResource Ui467}" Margin="9,0,0,0" Width="104" Height="34" FontSize="13" Background="#EAF2FF"/>
+      <ComboBox x:Name="Adapter" Height="34" FontSize="14" VerticalContentAlignment="Center" Padding="6,2"
+                AutomationProperties.Name="{DynamicResource Ui468}" HorizontalContentAlignment="Stretch">
+       <ComboBox.ItemTemplate>
+        <DataTemplate>
+         <TextBlock Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis"/>
+        </DataTemplate>
+       </ComboBox.ItemTemplate>
+      </ComboBox>
+     </DockPanel>
+    </StackPanel>
    </Border>
    <TextBlock x:Name="PeerLabel" FontWeight="SemiBold" Text="{DynamicResource Ui40}" Margin="0,15,0,7"/>
    <DockPanel x:Name="PeerArea">

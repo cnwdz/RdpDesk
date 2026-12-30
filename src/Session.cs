@@ -88,11 +88,6 @@ namespace RdpDesk
 
     internal static class Site
     {
-        // Sample /24 prefixes for the public build. Keep the trailing dot.
-        // Build the controller and relay with the same values.
-        internal const string RelayPrefix = "192.168.1.";
-        internal const string VpnPrefix = "10.8.0.";
-        internal static IPAddress Broadcast { get { return IPAddress.Parse(RelayPrefix+"255"); } }
         internal const int Port = 45883;
         // Relay account targets may be on any RFC1918 network reachable by the relay.
         internal static bool IsPrivateTarget(IPAddress address)
@@ -102,14 +97,8 @@ namespace RdpDesk
             return b[0]==10 || (b[0]==172 && b[1]>=16 && b[1]<=31) || (b[0]==192 && b[1]==168);
         }
 
-        internal static bool IsHost(IPAddress address)
-        {
-            if(address == null || address.AddressFamily != AddressFamily.InterNetwork) return false;
-            byte[] b = address.GetAddressBytes();
-            return address.ToString().StartsWith(RelayPrefix,StringComparison.Ordinal) && b[3]>1 && b[3]<255;
-        }
-        // Native MSTSC can reach a private destination over a local or routed LAN.
-        // Relay targets use the same private ranges. Only the listener uses the configured LAN.
+        // Pairing identifies one private listener, independent of the subnet size.
+        internal static bool IsHost(IPAddress address){return IsPrivateTarget(address);}
         internal static string LanTarget(string input)
         {
             string value=(input??"").Trim();
@@ -134,25 +123,12 @@ namespace RdpDesk
             }
             catch(NetworkInformationException){return true;}
         }
-        internal static bool IsRelaySource(IPAddress ip)
-        {
-            return IsSource(ip) || IsHost(ip);
-        }
-        internal static bool IsSource(IPAddress address)
-        {
-            if(address == null || address.AddressFamily != AddressFamily.InterNetwork) return false;
-            byte[] b=address.GetAddressBytes();
-            return address.ToString().StartsWith(VpnPrefix,StringComparison.Ordinal) && b[3]>0 && b[3]<255;
-        }
+        internal static bool IsRelaySource(IPAddress ip){return IsPrivateTarget(ip);}
         internal static IPAddress Local(bool relay)
         {
-            foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
-            {
-                if (adapter.OperationalStatus != OperationalStatus.Up) continue;
-                foreach (var nic in adapter.GetIPProperties().UnicastAddresses)
-                    if(relay ? IsHost(nic.Address) : IsSource(nic.Address)) return nic.Address;
-            }
-            return null;
+            var items=LanInterface.Available();
+            var item=relay?items.FirstOrDefault():items.FirstOrDefault(n=>n.Tunnel);
+            return item==null?null:item.Address;
         }
         internal static string Arguments(int port)
         {

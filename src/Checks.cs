@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using System.Net;
@@ -1187,6 +1188,69 @@ class Checks
         }
         Console.WriteLine("PASS: isolated RD Gateway profile, pinned test TLS, WebSocket and dual HTTPS, bidirectional data, rejected wrong ticket/IP/port, cleanup.");
     }
+    static void NetworkBindings(string file)
+    {
+        var other=new LanInterface("Hyper-V",IPAddress.Parse("172.27.32.1"),IPAddress.Parse("255.255.240.0"),false,false);
+        var lan=new LanInterface("Ethernet",IPAddress.Parse("10.25.46.1"),IPAddress.Parse("255.255.254.0"),true,false);
+        var vpn=new LanInterface("VPN",IPAddress.Parse("10.37.9.64"),IPAddress.Parse("255.255.255.255"),true,true);
+        var extra=new LanInterface("Wi-Fi",IPAddress.Parse("192.168.35.139"),IPAddress.Parse("255.255.255.192"),false,false);
+        var items=LanInterface.Rank(new[]{other,vpn,lan,extra,extra,
+            new LanInterface("bad",IPAddress.Loopback,null,true,false),
+            new LanInterface("auto",IPAddress.Parse("169.254.1.2"),null,true,false)});
+        Assert(items.Count==4 && items[0]==lan && LanInterface.Choose(items,other.Address)==other,"adapter selection");
+        Assert(other.Broadcast.ToString()=="172.27.47.255" && lan.Broadcast.ToString()=="10.25.47.255" &&
+            extra.Broadcast.ToString()=="192.168.35.191" && vpn.Broadcast==null,"broadcast mask");
+        foreach(string ip in new[]{"10.25.46.1","172.27.32.1","192.168.35.139"})
+        {
+            var address=IPAddress.Parse(ip);
+            Assert(Site.IsHost(address) && Site.IsRelaySource(address),"private relay IP rejected");
+        }
+        foreach(string ip in new[]{"127.0.0.1","169.254.1.5","203.0.113.14","::1","0.0.0.0"})
+            Assert(!Site.IsHost(IPAddress.Parse(ip)) && !Site.IsRelaySource(IPAddress.Parse(ip)),"invalid local address");
+        var actual=LanInterface.Available();
+        Assert(actual.All(n=>Site.IsPrivateTarget(n.Address)),"local enumeration");
+        Console.WriteLine("INFO: private IPv4 choices on this Windows PC: "+actual.Count);
+        Func<bool,IPAddress> lookup=relay=>relay?lan.Address:vpn.Address;
+        try
+        {
+            var relayUi=new Desk(true,file,lookup,()=>items);
+            var box=(ComboBox)relayUi.Window.FindName("Adapter");
+            var refresh=(Button)relayUi.Window.FindName("RefreshAdapters");
+            var here=(TextBlock)relayUi.Window.FindName("Here");
+            Assert(box.IsEnabled && box.SelectedItem==lan,"default listener");
+            box.SelectedItem=other;
+            Assert(here.Text==other.Address+":45883","selection not used");
+            var chosen=Pairing.Create(other.Address);
+            using(chosen.Identity)
+            {
+                chosen.Save(file);
+                Assert(Pairing.Parse(chosen.Code).Host.Equals(other.Address),"non-default pairing");
+                relayUi.Window.Close();
+                var restored=new Desk(true,file,lookup,()=>items);
+                box=(ComboBox)restored.Window.FindName("Adapter");
+                refresh=(Button)restored.Window.FindName("RefreshAdapters");
+                Assert(box.SelectedItem==other,"saved listener not restored");
+                items=new List<LanInterface>{lan};
+                refresh.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert(box.SelectedItem==null,"silently changed listener");
+                box.SelectedItem=lan;
+                items=new List<LanInterface>();
+                refresh.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert(box.Items.Count==0 && box.SelectedItem==null,"disconnected NIC retained");
+                items=new List<LanInterface>{lan};
+                refresh.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert(box.SelectedItem==lan,"reconnected NIC not restored");
+                restored.Window.Close();
+                var client=new Desk(false,file+".client",lookup,null,ip=>ip.Equals(other.Address)?extra.Address:null);
+                client.Import(chosen.Code);
+                ((RadioButton)client.Window.FindName("Vpn")).IsChecked=true;
+                Assert(((TextBlock)client.Window.FindName("Here")).Text==extra.Address.ToString(),"route source not used");
+                client.Window.Close();
+            }
+            Console.WriteLine("PASS: mixed adapters, broadcast masks /20 /23 /26 /32, pairing, restore, disconnect, refresh, routed client.");
+        }
+        finally {foreach(string suffix in new[]{"",".settings",".client",".client.settings"})File.Delete(file+suffix);}
+    }
     static void RoutedTargets(string file,Pairing pair)
     {
         // Save without probing the target. A powered-off PC is still a valid grant.
@@ -1203,7 +1267,8 @@ class Checks
         }
         var vm=new Device(address,DeviceKind.HyperV,"10.53.6.1",Guid.NewGuid().ToString(),"","","","");
         Assert(vm.Ip==address && vm.Host=="10.53.6.1","routed VM or hypervisor rejected");
-        Assert(!Site.IsRelaySource(IPAddress.Parse(address)),"target range widened source filter");
+        Assert(ServiceData.ParseSource(false,address,pair.Host).ToString()==address,
+            "routed private source cannot be selected");
         try
         {
             var store=new Users(file,()=>now);
@@ -1248,7 +1313,7 @@ class Checks
                 Console.WriteLine("PASS: protected service snapshot preserves identity, source filter, accounts and devices.");
             }
             if(Environment.GetEnvironmentVariable("RDPDESK_TEST_SCM")!="1")return;
-            Assert(string.Equals(ServiceSetup.Name,"RdpDeskRelayTest4131",StringComparison.Ordinal) && ServiceSetup.State()==ServiceState.Absent &&
+            Assert(string.Equals(ServiceSetup.Name,"RdpDeskRelayTest414",StringComparison.Ordinal) && ServiceSetup.State()==ServiceState.Absent &&
                 !Directory.Exists(ServiceSetup.Folder),"test service already exists");
             try
             {
@@ -1289,6 +1354,7 @@ class Checks
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
         try
         {
+            NetworkBindings(name+".network");
             LocalRdg();
             var original=Pairing.Create(IPAddress.Parse("192.168.1.21"));
             original.Save(name);
