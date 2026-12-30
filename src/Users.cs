@@ -24,7 +24,7 @@ namespace RdpDesk
         internal static string ParseIp(string value)
         {
             IPAddress ip;
-            value=value.Trim();
+            value=(value??"").Trim();
             if(value=="")throw new FormatException(Ui.T("请填写目标电脑的内网 IPv4 地址。"));
             if(!IPAddress.TryParse(value,out ip) || !Site.IsPrivateTarget(ip) || ip.ToString()!=value)
                 throw new FormatException(Ui.T("请填写中继能够访问的目标电脑内网 IPv4 地址（10/8、172.16/12 或 192.168/16）。"));
@@ -232,7 +232,7 @@ namespace RdpDesk
             if(user==null || diff!=0 || !user.Enabled)return Phase.Denied;
             lock(gate) queue.Clear();
             if(!Active(user,now()))return Phase.Expired;
-            if(request.Ip==relay.ToString() || !user.Allowed.ContainsKey(request.Ip))return Phase.Forbidden;
+            if(!user.Allowed.ContainsKey(request.Ip) || Site.IsRelayItself(request.Ip,relay))return Phase.Forbidden;
             return Phase.Ready;
         }
     }

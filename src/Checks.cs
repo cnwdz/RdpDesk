@@ -68,7 +68,7 @@ class Checks
         try
         {
             using(var udp=new UdpClient(new IPEndPoint(ip,0)))
-            using(var server=new RdpSession(serverPair,null,s=>{},new IPEndPoint(ip,45883),users,(targetIp,registeredMac)=>
+            using(var server=new RdpSession(serverPair,null,s=>{},new IPEndPoint(ip,0),users,(targetIp,registeredMac)=>
                  new WakePlan(ip,desktop,(IPEndPoint)udp.Client.LocalEndPoint,8000,110,240,registeredMac)))
             using(var ready=new ManualResetEventSlim())
             using(var finished=new ManualResetEventSlim())
@@ -129,7 +129,7 @@ class Checks
                 }
                 finished.Set();
                 Assert(Task.WaitAll(new[]{bridge,task},8500),"relay shutdown");
-                Console.WriteLine("PASS: TLS + paired controller through simulated TCP "+ports.Port+" -> 45883, wake="+cold+", RDP negotiation and bidirectional data.");
+                Console.WriteLine("PASS: TLS + paired controller through simulated TCP "+ports.Port+" -> "+server.Endpoint.Port+", wake="+cold+", RDP negotiation and bidirectional data.");
             }
         }
         finally {gateway.Stop();dest.Stop();}
@@ -254,7 +254,7 @@ class Checks
         var db=new Users(file,()=>now);
         using(var identity=GatewayIdentity.Create())
         {
-            var targets=Enumerable.Range(0,RdpSession.MaxTargets+1).Select(n=>new TestDesktop("192.168.1."+(50+n),identity)).ToArray();
+            var targets=Enumerable.Range(0,RdpSession.MaxTargets+1).Select(n=>new TestDesktop(new[]{"10.75.3.","172.26.5.","192.168.42."}[n%3]+(50+n),identity)).ToArray();
             db.Save(null,"operator",secret,true,30,now.AddDays(1),string.Join("\n",targets.Select(t=>t.Address)));
             try
             {
@@ -295,7 +295,7 @@ class Checks
             }
             finally {foreach(var t in targets)t.Dispose();}
         }
-        Console.WriteLine("PASS: five simultaneous RD Gateways through one TLS relay, independent ports, tickets and duplex data, duplicate, unauthorized and capacity checks, one cancel, replacement and full shutdown.");
+        Console.WriteLine("PASS: five simultaneous RD Gateways for three private subnets through one TLS relay, independent ports, tickets and duplex data, duplicate, unauthorized and capacity checks, one cancel, replacement and full shutdown.");
     }
     static void RetryOnSamePort(Pairing serverPair,Pairing clientPair)
     {
@@ -1033,7 +1033,7 @@ class Checks
     }
     static void DesktopSaving(string file,Pairing pair,Func<bool,IPAddress> fixture)
     {
-        string addr=Request().Ip;
+        string addr="10.90.6.1";
         const string user=@"GUEST-01\Tester";
         using(var cert=GatewayIdentity.Create())
         {
@@ -1187,6 +1187,47 @@ class Checks
         }
         Console.WriteLine("PASS: isolated RD Gateway profile, pinned test TLS, WebSocket and dual HTTPS, bidirectional data, rejected wrong ticket/IP/port, cleanup.");
     }
+    static void RoutedTargets(string file,Pairing pair)
+    {
+        // Save without probing the target. A powered-off PC is still a valid grant.
+        const string address="172.31.240.1";
+        string[] good={"10.0.0.1","10.255.255.254","172.16.0.1",address,"192.168.254.254","10.50.1.0","10.50.2.255"};
+        foreach(var item in good)Assert(AccessRequest.ParseIp(" "+item+" ")==item,"routed PC rejected");
+        foreach(var item in new[]{"","172.15.255.254","172.32.0.1","127.0.0.1","203.0.113.7","169.254.1.2",
+            "224.0.0.1","::1","::ffff:10.1.2.3","10.1","10.0.0.256","10.0.0.1:3389","192.168.1.0/24","10.2.*.*"})
+        {
+            bool invalid=false;
+            try {new Account("routed",true,0,DateTime.MaxValue,item,null,null);}
+            catch(FormatException){invalid=true;}
+            Assert(invalid,"invalid relay grant accepted: "+item);
+        }
+        var vm=new Device(address,DeviceKind.HyperV,"10.53.6.1",Guid.NewGuid().ToString(),"","","","");
+        Assert(vm.Ip==address && vm.Host=="10.53.6.1","routed VM or hypervisor rejected");
+        Assert(!Site.IsRelaySource(IPAddress.Parse(address)),"target range widened source filter");
+        try
+        {
+            var store=new Users(file,()=>now);
+            store.Save(null,"routed",secret,true,0,DateTime.MaxValue,
+                address+"\n10.50.1.0 02-11-22-33-44-56\n192.168.254.254 Device\n"+pair.Host);
+            store=new Users(file,()=>now);
+            var saved=store.List().Single();
+            Assert(saved.Allowed[address]=="" && saved.Allowed["10.50.1.0"]=="02-11-22-33-44-56" &&
+                saved.Allowed["192.168.254.254"]==Account.Managed,"routed grants changed after reload");
+            Account authorized;
+            using(var wire=new MemoryStream())
+            {
+                new AccessRequest("routed",secret,address).Send(wire);
+                wire.Position=0;
+                var req=AccessRequest.ReadFrom(wire);
+                Assert(req.Ip==address && store.Permit(req,pair.Host,out authorized)==Phase.Ready,"routed grant lost");
+            }
+            foreach(string denied in new[]{"172.31.240.2",pair.Host.ToString()})
+                Assert(store.Permit(new AccessRequest("routed",secret,denied),pair.Host,out authorized)==Phase.Forbidden,
+                    "unlisted neighbor or relay itself permitted");
+            Console.WriteLine("PASS: routed account round trip, VM, wire request, exact grants, self and source restrictions.");
+        }
+        finally {File.Delete(file);}
+    }
     static void ServiceLifecycle(string file,Pairing pair,Func<bool,IPAddress> fixture)
     {
         Assert(ServiceData.ParseSource(true,"",pair.Host)==null && ServiceData.ParseSource(false,"192.168.1.52",pair.Host)!=null,"mode parsing");
@@ -1207,7 +1248,7 @@ class Checks
                 Console.WriteLine("PASS: protected service snapshot preserves identity, source filter, accounts and devices.");
             }
             if(Environment.GetEnvironmentVariable("RDPDESK_TEST_SCM")!="1")return;
-            Assert(ServiceSetup.Name=="RdpDeskRelayTest413" && ServiceSetup.State()==ServiceState.Absent &&
+            Assert(string.Equals(ServiceSetup.Name,"RdpDeskRelayTest4131",StringComparison.Ordinal) && ServiceSetup.State()==ServiceState.Absent &&
                 !Directory.Exists(ServiceSetup.Folder),"test service already exists");
             try
             {
@@ -1263,12 +1304,7 @@ class Checks
             users.Save(null,"office",secret,false,0,DateTime.MaxValue,"192.168.1.68");
             users=new Users(db,()=>now);
             Assert(users.List().Count==2,"user persistence");
-            foreach(var address in new[]{"10.0.0.1","10.255.255.254","172.16.0.1","172.31.255.254","192.168.1.1","192.168.254.254"})
-                Assert(AccessRequest.ParseIp(address)==address,"all private target ranges");
-            bool publicTargetRejected=false;
-            try {AccessRequest.ParseIp("8.8.8.8");}catch(FormatException){publicTargetRejected=true;}
-            Assert(publicTargetRejected,"public target rejected");
-            Console.WriteLine("PASS: relay user target IP accepts all RFC1918 private ranges, not only the relay subnet.");
+            RoutedTargets(name+".routed",pair);
             ServiceLifecycle(name,pair,fixture);
             var control=new Desk(false,name+".client",fixture);
             control.Import(pair.Code);
@@ -1326,7 +1362,7 @@ class Checks
             IdentityAndDisconnect(pair,client);
             GatewayStartup(pair,client);
             RetryOnSamePort(pair,client);
-            EndToEnd(pair,client,true,5000);
+            EndToEnd(pair,client,true,0);
             EndToEnd(pair,client,false,0);
             Authentication(pair,client);
             Account account;

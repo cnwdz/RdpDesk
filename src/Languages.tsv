@@ -63,7 +63,7 @@ VPN / 内网	VPN / 內網	VPN / LAN
 单次时长	單次時長	Session limit
 0 表示不限时	0 表示不限時	0 for unlimited
 允许操作的电脑	允許操作的電腦	Allowed computers
-每行一个 IP。只写 IP 可连接在线电脑，加 MAC 可唤醒物理电脑。	每行一個 IP。只寫 IP 可連線在線電腦，加 MAC 可喚醒物理電腦。	One IP per line. Add a MAC to wake a physical PC. An IP alone allows access when online.
+每行一个内网 IP，可跨网段。加 MAC 可唤醒广播能到达的电脑。	每行一個內網 IP，可跨網段。加 MAC 可喚醒廣播能到達的電腦。	One private IP per line, including routed networks. Add a MAC for local wake.
 授权唤醒	授權喚醒	Allow wake
 选择唤醒设备	選擇喚醒裝置	Select a wake device
 允许的电脑列表	允許的電腦列表	Allowed computers
@@ -95,8 +95,8 @@ ESXi 证书 SHA-256 指纹（留空使用系统信任）	ESXi 憑證 SHA-256 指
 程序无法启动。	程式無法啟動。	Unable to start the application. 
 在「Windows 凭据」中查找 TERMSRV/目标IP，可编辑或删除远程桌面账号和密码。	在「Windows 認證」中尋找 TERMSRV/目標IP，可編輯或刪除遠端桌面帳號和密碼。	In Windows Credentials, look for TERMSRV/ followed by the target IP to edit or delete the saved sign-in.
 请在控制面板中打开「凭据管理器」→「Windows 凭据」。	請在控制面板中開啟「認證管理員」→「Windows 認證」。	Open Credential Manager in Control Panel and choose Windows Credentials.
-远程桌面中继  ·  中继端 4.13	遠端桌面中繼  ·  中繼端 4.13	Remote Desktop Relay  ·  Server 4.13
-远程桌面中继  ·  控制端 4.13	遠端桌面中繼  ·  控制端 4.13	Remote Desktop Relay  ·  Client 4.13
+远程桌面中继  ·  中继端 4.13.1	遠端桌面中繼  ·  中繼端 4.13.1	Remote Desktop Relay  ·  Server 4.13.1
+远程桌面中继  ·  控制端 4.13.1	遠端桌面中繼  ·  控制端 4.13.1	Remote Desktop Relay  ·  Client 4.13.1
 在目标所在的局域网内保持运行	在目標所在的區域網路內保持運行	Keep this PC on the target LAN
 允许连接的控制端 VPN 地址	允許連線的控制端 VPN 地址	Allowed client VPN address
 本机内网地址	本機內網地址	Local address
@@ -309,7 +309,7 @@ ESXi 宿主机 IP 或名称	ESXi 主機 IP 或名稱	ESXi host IP or name
 宿主机物理网卡 MAC（可选）	主機物理網路卡 MAC（可選）	Physical host MAC (optional)
 ESXi 主机物理网卡 MAC	ESXi 主機物理網路卡 MAC	ESXi physical NIC MAC
 只填接入该局域网的物理有线网卡 MAC。留空时仅支持已开机的宿主机。	只填接入該區域網路的物理有線網路卡 MAC。留空時僅支援已開機的主機。	Use the wired NIC on this LAN. Without a MAC, the host must already be on.
-填写后可先唤醒物理宿主机，宿主机地址须为同网段 IP。请勿填写虚拟网卡 MAC。	填寫後可先喚醒物理主機，主機地址須為同網段 IP。請勿填寫虛擬網路卡 MAC。	To wake the host, use an IP on this subnet and a physical NIC MAC.
+唤醒物理宿主机需使用有线网卡 MAC，且唤醒广播须能到达宿主机。	喚醒實體主機需使用有線網路卡 MAC，且喚醒廣播須能到達主機。	Use the wired NIC MAC. Wake broadcasts must reach the host.
 中继与物理网卡应位于同一广播域。格式为 XX-XX-XX-XX-XX-XX。	中繼與物理網路卡應位於同一廣播域。格式為 XX-XX-XX-XX-XX-XX。	Use the relay's broadcast domain. Format XX-XX-XX-XX-XX-XX.
 编辑设备	編輯裝置	Edit device
 密码（留空保留原密码）	密碼（留空保留原密碼）	Password (blank to keep)

@@ -109,17 +109,30 @@ namespace RdpDesk
             return address.ToString().StartsWith(RelayPrefix,StringComparison.Ordinal) && b[3]>1 && b[3]<255;
         }
         // Native MSTSC can reach a private destination over a local or routed LAN.
-        // Relay authorization and wake targets continue to use IsHost.
+        // Relay targets use the same private ranges. Only the listener uses the configured LAN.
         internal static string LanTarget(string input)
         {
             string value=(input??"").Trim();
             IPAddress ip;
-            if(IPAddress.TryParse(value,out ip) && ip.AddressFamily==AddressFamily.InterNetwork && ip.ToString()==value)
-            {
-                var b=ip.GetAddressBytes();
-                if(IsPrivateTarget(ip)) return value;
-            }
+            if(IPAddress.TryParse(value,out ip) && IsPrivateTarget(ip) && ip.ToString()==value)
+                return value;
             throw new FormatException(Ui.T("请填写目标电脑的内网 IPv4 地址，例如 192.168.X.X、10.X.X.X 或 172.16 至 172.31 网段的地址。"));
+        }
+        internal static bool IsRelayItself(string target,IPAddress listener)
+        {
+            if(target==listener.ToString())return true;
+            // A multihomed relay may own other addresses in the allowed ranges.
+            try
+            {
+                foreach(var adapter in NetworkInterface.GetAllNetworkInterfaces())
+                {
+                    if(adapter.OperationalStatus!=OperationalStatus.Up)continue;
+                    foreach(var address in adapter.GetIPProperties().UnicastAddresses)
+                        if(address.Address.ToString()==target)return true;
+                }
+                return false;
+            }
+            catch(NetworkInformationException){return true;}
         }
         internal static bool IsRelaySource(IPAddress ip)
         {
@@ -701,7 +714,8 @@ namespace RdpDesk
                     peer.ReceiveTimeout=130000;
                     byte[] request=Negotiation(secure,true);
                     if(!active())return;
-                    target=Connect(desktop,((IPEndPoint)raw.LocalEndPoint).Address);
+                    // Let Windows choose the outbound interface, including a routed LAN or VPN.
+                    target=Connect(desktop,IPAddress.Any);
                     lock(gate)
                     {
                         if(stopped) return;

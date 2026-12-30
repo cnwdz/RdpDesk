@@ -35,7 +35,7 @@ namespace RdpDesk
                 IPAddress address;
                 if(IPAddress.TryParse(Host,out address))
                 {
-                    if(!Site.IsHost(address) || Host!=address.ToString())throw new FormatException(Ui.T("请填写内网宿主机 IP 或 DNS 名称。"));
+                    if(!Site.IsPrivateTarget(address) || Host!=address.ToString())throw new FormatException(Ui.T("请填写内网宿主机 IP 或 DNS 名称。"));
                 }
                 else if(Uri.CheckHostName(Host)!=UriHostNameType.Dns || Host.Length>253)
                     throw new FormatException(Ui.T("请填写宿主机的 IP 或 DNS 名称。"));

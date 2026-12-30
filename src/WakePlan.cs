@@ -52,7 +52,7 @@ namespace RdpDesk
             {
                 using(var socket=new Socket(AddressFamily.InterNetwork,SocketType.Stream,ProtocolType.Tcp))
                 {
-                    socket.Bind(new IPEndPoint(local,0));
+                    // Use the same OS route as the subsequent desktop connection.
                     var ar=socket.BeginConnect(endpoint??Desktop,null,null);
                     using(var done=ar.AsyncWaitHandle)
                     {

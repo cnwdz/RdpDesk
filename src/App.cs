@@ -14,7 +14,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 
 [assembly: AssemblyTitle("RdpDesk")]
-[assembly: AssemblyVersion("4.13.0.0")]
+[assembly: AssemblyVersion("4.13.1.0")]
 
 namespace RdpDesk
 {
@@ -215,7 +215,7 @@ namespace RdpDesk
             reset=Get<Button>("Reset");
             status=Get<TextBlock>("Status");
             panel=Get<Border>("Panel");
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13"):Ui.T("远程桌面中继  ·  控制端 4.13");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13.1"):Ui.T("远程桌面中继  ·  控制端 4.13.1");
             if(relay)
             {
                 Get<TextBlock>("Heading").Text=Ui.T("远程桌面中继");
@@ -348,7 +348,7 @@ namespace RdpDesk
             if(relay || pair==null || useGateway.IsChecked!=true)return null;
             IPAddress ip;
             string address=target.Text.Trim();
-            if(!IPAddress.TryParse(address,out ip) || !Site.IsHost(ip) || ip.ToString()!=address || ip.Equals(pair.Host))return null;
+            if(!IPAddress.TryParse(address,out ip) || !Site.IsPrivateTarget(ip) || ip.ToString()!=address || ip.Equals(pair.Host))return null;
             return address;
         }
         private void RefreshDesktopOption()
@@ -437,7 +437,7 @@ namespace RdpDesk
         private void RefreshLanguage(int previous)
         {
             Ui.Apply(Window);
-            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13"):Ui.T("远程桌面中继  ·  控制端 4.13");
+            Window.Title=relay?Ui.T("远程桌面中继  ·  中继端 4.13.1"):Ui.T("远程桌面中继  ·  控制端 4.13.1");
             foreach(string name in new[]{"Heading","Intro","PowerHint","PeerLabel","PeerHint","HereLabel","Hint","Here","Status"})
             {
                 var block=Get<TextBlock>(name);

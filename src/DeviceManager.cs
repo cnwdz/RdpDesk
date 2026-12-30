@@ -125,7 +125,7 @@ namespace RdpDesk
                 guest?Ui.T("通过 ESXi 的 HTTPS 接口按 BIOS UUID 查找虚拟机。账号需有查看与开机权限。自签名证书请填写已核实的指纹。"):
                 Ui.T("请在 ESXi 物理主机的固件和有线网卡中启用网络唤醒。控制端选择「仅唤醒」，中继将等待管理端口 443 响应。");
             Get<TextBlock>("MacTitle").Text=hyper?Ui.T("宿主机物理网卡 MAC（关机唤醒必填）"):guest?Ui.T("宿主机物理网卡 MAC（可选）"):Ui.T("ESXi 主机物理网卡 MAC");
-            Get<TextBlock>("MacHint").Text=hyper?Ui.T("只填接入该局域网的物理有线网卡 MAC。留空时仅支持已开机的宿主机。"):guest?Ui.T("填写后可先唤醒物理宿主机，宿主机地址须为同网段 IP。请勿填写虚拟网卡 MAC。"):Ui.T("中继与物理网卡应位于同一广播域。格式为 XX-XX-XX-XX-XX-XX。");
+            Get<TextBlock>("MacHint").Text=hyper?Ui.T("只填接入该局域网的物理有线网卡 MAC。留空时仅支持已开机的宿主机。"):guest?Ui.T("唤醒物理宿主机需使用有线网卡 MAC，且唤醒广播须能到达宿主机。"):Ui.T("中继与物理网卡应位于同一广播域。格式为 XX-XX-XX-XX-XX-XX。");
         }
         private void Edit(Device d)
         {
